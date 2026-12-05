@@ -1,0 +1,70 @@
+/* Assistant layout, adapted from the upstream skill's templates/assistant.css.
+   The runtime reads the --ns-* variables for its chat, settings and agent panels.
+   White text sits on --ns-primary and --ns-accent, so both use the site's light-theme
+   accent, which has at least 4.5:1 contrast with white. */
+.assistant { scroll-margin-top: 24px; }
+
+#agent-app {
+  --ns-font: var(--font-geist-sans), system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #16181d;
+  --ns-primary: var(--site-accent-light);
+  --ns-accent: var(--site-accent-light);
+  --ns-border: #d5d9e0;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f1f3f6;
+  --ns-muted: #59636e;
+  margin-top: 24px;
+  color: var(--ns-fg);
+}
+
+.assistant-status { margin-top: 12px; font-size: 0.875rem; color: var(--muted-foreground); }
+.assistant-status[data-state="ready"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.assistant-status[data-state="failed"] { color: var(--destructive); font-weight: 600; }
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Set the height once the runtime has mounted the chat, so a failed load leaves no empty box. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: min(720px, 80vh); }
+#agent-app .ns-chat { background: var(--ns-bg); border-radius: 10px; }
+
+/* Site-wide rules reach the runtime's own controls. Undo the common ones. */
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+#agent-app .ns-w-label { font-family: inherit; }
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+#agent-app .ns-w-toggle { font-size: 13px; }
+#agent-app button { margin: 0; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+/* The runtime's message rule hides the partner consent card's own background. */
+#agent-app .ns-consent { background: #fffbeb; color: #16181d; }
+/* While a consent card waits, the status line says "Contacting", though nothing has been
+   sent. Hide it until the visitor answers. */
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+/* Tables in a reply scroll inside the bubble instead of widening the page. */
+#agent-app .ns-msg table { display: block; max-width: 100%; overflow-x: auto; }
+
+/* The runtime adds its own confirmation dialogs to <body>, outside #agent-app. */
+body > dialog:not(.application-dialog) { max-width: 640px; width: 85%; padding: 24px; border: 1px solid #888; border-radius: 10px; background: #ffffff; color: #16181d; }
+body > dialog:not(.application-dialog) h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog:not(.application-dialog) button { margin-right: 8px; padding: 8px 14px; border: 1px solid #888; border-radius: 6px; }
+
+@media (max-width: 860px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+}

@@ -28,14 +28,14 @@ export default async function HowItWorksPage() {
   return (
     <PageShell site={site}>
       <article className="max-w-4xl py-12 sm:py-16">
-        <h1 className="text-5xl font-semibold tracking-tight sm:text-6xl">How it works</h1>
+        <h1 className="text-5xl sm:text-6xl">How it works</h1>
         <p className="mt-4 text-lg text-muted-foreground">
           OpenRoles follows the Open Agentic Web profile: agent networks are public data, they run in the
           visitor&apos;s browser, and one site can load another site&apos;s agents with the visitor&apos;s consent.
         </p>
 
-        <h2 className="mt-12 text-3xl font-semibold tracking-tight">What happens when you ask</h2>
-        <ol className="mt-6 border-t-2 border-foreground">
+        <h2 className="mt-12 text-3xl">What happens when you ask</h2>
+        <ol className="mt-6 border-t border-line-strong">
           {FLOW.map((step, index) => (
             <li key={step} className="grid grid-cols-[2.5rem_1fr] border-b border-border py-4">
               <span aria-hidden="true" className="font-heading text-xl font-semibold text-site-accent">{index + 1}</span>
@@ -44,8 +44,8 @@ export default async function HowItWorksPage() {
           ))}
         </ol>
 
-        <h2 className="mt-12 text-3xl font-semibold tracking-tight">Who can see what</h2>
-        <div className="mt-6 overflow-x-auto border-t-2 border-foreground" tabIndex={0} role="region" aria-label="Who can see what">
+        <h2 className="mt-12 text-3xl">Who can see what</h2>
+        <div className="mt-6 overflow-x-auto border-t border-line-strong" tabIndex={0} role="region" aria-label="Who can see what">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
               <tr className="text-sm text-muted-foreground">
@@ -57,7 +57,7 @@ export default async function HowItWorksPage() {
             <tbody>
               {PARTIES.map((party) => (
                 <tr key={party.who} className="align-top">
-                  <th scope="row" className="border-b border-border py-4 pr-4 font-heading font-semibold">{party.who}</th>
+                  <th scope="row" className="border-b border-border py-4 pr-4 font-heading text-lg">{party.who}</th>
                   <td className="border-b border-border py-4 pr-4">{party.sees}</td>
                   <td className="border-b border-border py-4">{party.never}</td>
                 </tr>
@@ -66,7 +66,7 @@ export default async function HowItWorksPage() {
           </table>
         </div>
 
-        <h2 className="mt-12 text-3xl font-semibold tracking-tight">Limits you should know</h2>
+        <h2 className="mt-12 text-3xl">Limits you should know</h2>
         <ul className="mt-4 grid list-disc gap-2 pl-5">
           <li>The request Scout sends a company is ordinary text. Scout is instructed never to put personal details in it, and the consent card shows it before anything is sent.</li>
           <li>Per message, the runtime allows four company calls, one per company, and about 90 seconds.</li>
@@ -74,7 +74,7 @@ export default async function HowItWorksPage() {
           <li>The three companies are fictional demos. No real application is filed.</li>
         </ul>
 
-        <h2 className="mt-12 text-3xl font-semibold tracking-tight">Inspect it yourself</h2>
+        <h2 className="mt-12 text-3xl">Inspect it yourself</h2>
         <ul className="mt-4 grid gap-2">
           <li><a className="underline underline-offset-4" href="/agent-manifest.json">Scout&apos;s agent manifest</a></li>
           {companies.map((company) => (

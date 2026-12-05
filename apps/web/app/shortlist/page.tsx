@@ -12,7 +12,7 @@ export default async function ShortlistPage() {
   return (
     <PageShell site={site}>
       <section aria-labelledby="shortlist-heading" className="py-12 sm:py-16">
-        <h1 id="shortlist-heading" className="text-5xl font-semibold tracking-tight sm:text-6xl">Shortlist</h1>
+        <h1 id="shortlist-heading" className="text-5xl sm:text-6xl">Shortlist</h1>
         <p className="mt-3 mb-10 text-lg text-muted-foreground">Roles you asked Scout to keep. Stored in this browser only.</p>
         <ShortlistView />
       </section>

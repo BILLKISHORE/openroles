@@ -1,32 +1,25 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
 
 import { currentSite } from "@/lib/current-site";
 
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+// The same pairing as the autoreply site: Inter for text, Instrument Serif for headings.
+const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const display = Instrument_Serif({
   subsets: ["latin"],
-});
-
-// Headings use Bricolage Grotesque for character; body text stays on Geist for long reading.
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await currentSite();
   return {
-    title: site.name,
+    title: { default: site.name, template: `%s | ${site.shortName}` },
     description: site.tagline,
   };
 }
@@ -47,7 +40,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
       lang="en"
       data-site={site.id}
       style={accent}
-      className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}
+      className={`${sans.variable} ${display.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>

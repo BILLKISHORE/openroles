@@ -12,7 +12,7 @@ export default async function ProfilePage() {
   return (
     <PageShell site={site}>
       <section aria-labelledby="profile-heading" className="max-w-3xl py-12 sm:py-16">
-        <h1 id="profile-heading" className="text-5xl font-semibold tracking-tight sm:text-6xl">Your profile</h1>
+        <h1 id="profile-heading" className="text-5xl sm:text-6xl">Your profile</h1>
         <p className="mt-3 mb-10 text-lg text-muted-foreground">
           Saved in this browser only. There is no account and no server copy.
         </p>

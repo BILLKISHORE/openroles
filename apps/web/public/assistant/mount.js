@@ -6,6 +6,10 @@
 // data-ns-slot children (components/assistant/AssistantSection.tsx).
 
 const SITE_BASE = `${location.origin}/`;
+// The upstream runtime decorates some labels with emoji and symbols. This site shows plain
+// text, so they are removed from the runtime's output as it is written. The runtime's
+// files stay untouched.
+const DECORATION = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]\s?/gu;
 
 export class AssistantMount {
   static engine = null;
@@ -26,6 +30,8 @@ export class AssistantMount {
         originUrl: SITE_BASE,
         sandboxWorkerUrl: `${SITE_BASE}runtime/sandbox-worker.js`,
       });
+      AssistantMount.keepTextPlain(document.querySelector("#agent-app"));
+      AssistantMount.keepTextPlain(document.body);
       AssistantMount.engine = booted.engine;
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;
@@ -43,6 +49,35 @@ export class AssistantMount {
       console.error("Assistant startup failed", error);
       return null;
     }
+  }
+
+  /**
+   * Remove decorative emoji from the runtime's text, now and as it writes more.
+   *
+   * :param root: The element the runtime renders into.
+   */
+  static keepTextPlain(root) {
+    const clean = (node) => {
+      const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+        // Typed text in inputs is not a text node, so a visitor's own message is never changed here.
+        const plain = text.nodeValue.replace(DECORATION, "").replace(/\s[\u2014\u2013]\s/g, ": ");
+        if (plain !== text.nodeValue) {
+          text.nodeValue = plain;
+        }
+      }
+    };
+    clean(root);
+    new MutationObserver((changes) => {
+      for (const change of changes) {
+        if (change.type === "characterData") {
+          clean(change.target.parentNode ?? root);
+        }
+        for (const added of change.addedNodes) {
+          clean(added.nodeType === Node.TEXT_NODE ? added.parentNode ?? root : added);
+        }
+      }
+    }).observe(root, { childList: true, subtree: true, characterData: true });
   }
 
   /**

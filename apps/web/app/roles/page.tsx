@@ -22,7 +22,7 @@ export default async function RolesPage({ searchParams }: RolesPageProps) {
   return (
     <PageShell site={site}>
       <section aria-labelledby="roles-heading" className="py-12 sm:py-16">
-        <h1 id="roles-heading" className="text-5xl font-semibold tracking-tight sm:text-6xl">Open roles</h1>
+        <h1 id="roles-heading" className="text-5xl sm:text-6xl">Open roles</h1>
         <p className="mt-3 text-lg text-muted-foreground">Every role lists its pay range, where you can work and whether we sponsor a visa.</p>
         <div className="mt-8">
           <RoleFiltersForm filters={filters} />
@@ -34,8 +34,8 @@ export default async function RolesPage({ searchParams }: RolesPageProps) {
         {roles.length > 0 ? (
           <RoleList roles={roles} />
         ) : (
-          <div className="border-t-2 border-foreground py-10">
-            <h2 className="text-2xl font-semibold tracking-tight">No roles match those filters</h2>
+          <div className="border-t border-line-strong py-10">
+            <h2 className="text-2xl">No roles match those filters</h2>
             <p className="mt-2 text-muted-foreground">Try a lower pay floor, another skill, or clear the filters to see every role.</p>
           </div>
         )}

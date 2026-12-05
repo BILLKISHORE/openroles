@@ -45,7 +45,7 @@ export function AssistantSection({ heading, intro }: AssistantSectionProps) {
   return (
     <section id="assistant" className="assistant" aria-labelledby="assistant-heading">
       <div className="assistant-intro">
-        <h2 id="assistant-heading" className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+        <h2 id="assistant-heading" className="font-heading text-3xl sm:text-4xl">
           {heading}
         </h2>
         <p className="mt-3 max-w-2xl text-muted-foreground">{intro}</p>

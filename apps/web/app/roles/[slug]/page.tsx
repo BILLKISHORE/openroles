@@ -57,15 +57,15 @@ export default async function RolePage({ params }: RolePageProps) {
             <Link href="/roles" className="text-sm font-medium underline decoration-site-accent decoration-2 underline-offset-4">
               All open roles
             </Link>
-            <p className="mt-6 text-sm font-semibold uppercase tracking-[0.14em] text-site-accent">{role.team}</p>
-            <h1 className="mt-2 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">{role.title}</h1>
+            <p className="mt-6 text-base font-medium text-site-accent">{role.team}</p>
+            <h1 className="mt-2 text-4xl text-balance sm:text-6xl">{role.title}</h1>
           </header>
           <p className="max-w-2xl text-lg leading-relaxed">{role.description}</p>
           <SkillList title="What you need" skills={role.skills} />
           <SkillList title="Nice to have" skills={role.nice_to_have} />
         </div>
         <aside aria-label="Role facts" className="self-start lg:sticky lg:top-6">
-          <dl className="border-t-2 border-foreground">
+          <dl className="border-t border-line-strong">
             {facts.map((fact) => (
               <div key={fact.label} className="flex items-baseline justify-between gap-4 border-b border-border py-3">
                 <dt className="text-sm text-muted-foreground">{fact.label}</dt>

@@ -5,7 +5,7 @@
 .assistant { scroll-margin-top: 24px; }
 
 #agent-app {
-  --ns-font: var(--font-geist-sans), system-ui, sans-serif;
+  --ns-font: var(--font-inter), system-ui, sans-serif;
   --ns-bg: #ffffff;
   --ns-fg: #16181d;
   --ns-primary: var(--site-accent-light);
@@ -30,7 +30,7 @@
 }
 
 /* Set the height once the runtime has mounted the chat, so a failed load leaves no empty box. */
-#agent-app.ns-composed-app [data-ns-slot="chat"] { height: min(720px, 80vh); }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: min(600px, 75vh); }
 #agent-app .ns-chat { background: var(--ns-bg); border-radius: 10px; }
 
 /* Site-wide rules reach the runtime's own controls. Undo the common ones. */
@@ -68,3 +68,14 @@ body > dialog:not(.application-dialog) button { margin-right: 8px; padding: 8px 
 @media (max-width: 860px) {
   .assistant-panels { grid-template-columns: 1fr; }
 }
+
+/* The runtime sets some of its labels in capitals and a serif. Use the site's text face. */
+#agent-app,
+#agent-app * { font-family: var(--font-inter), system-ui, sans-serif; }
+#agent-app [class*="title"],
+#agent-app [class*="label"],
+#agent-app [class*="heading"] { text-transform: none; letter-spacing: normal; }
+#agent-app .ns-agents h3,
+#agent-app .ns-graph h3,
+#agent-app .ns-log h3,
+.ns-modal-card h5 { text-transform: none; letter-spacing: normal; font-size: 13px; font-weight: 600; }

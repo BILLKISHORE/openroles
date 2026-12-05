@@ -115,8 +115,8 @@ function ProfileEditor({ initialShareable, initialPrivate, onSave }: EditorProps
     <div className="grid gap-10">
       <CvImport onGuess={applyGuess} />
       <form onSubmit={handleSubmit} noValidate className="grid gap-10">
-        <fieldset className="grid gap-5 border-t-2 border-foreground pt-6">
-          <legend className="float-left mb-2 w-full font-heading text-2xl font-semibold tracking-tight">Shared with companies you allow</legend>
+        <fieldset className="grid gap-5 border-t border-line-strong pt-6">
+          <legend className="float-left mb-2 w-full font-heading text-3xl">Shared with companies you allow</legend>
           <p className="clear-both text-sm text-muted-foreground">
             Scout puts only these fields into a request, and only after you allow that company on a card.
           </p>
@@ -154,8 +154,8 @@ function ProfileEditor({ initialShareable, initialPrivate, onSave }: EditorProps
           </label>
         </fieldset>
 
-        <fieldset className="grid gap-5 border-t-2 border-foreground pt-6">
-          <legend className="float-left mb-2 w-full font-heading text-2xl font-semibold tracking-tight">Private: never sent by Scout</legend>
+        <fieldset className="grid gap-5 border-t border-line-strong pt-6">
+          <legend className="float-left mb-2 w-full font-heading text-3xl">Private: never sent by Scout</legend>
           <p className="clear-both text-sm text-muted-foreground">
             These stay in this browser as a note for you. No agent, company or AI model can read them. When you
             apply, you type your details into the company&apos;s own form.

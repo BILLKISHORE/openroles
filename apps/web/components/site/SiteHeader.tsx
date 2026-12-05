@@ -35,7 +35,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
         Skip to content
       </a>
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-3 font-heading text-lg font-semibold tracking-tight">
+        <Link href="/" className="flex items-center gap-3 font-heading text-2xl">
           <span aria-hidden="true" className="size-3.5 rounded-[3px] bg-site-accent" />
           {site.shortName}
         </Link>

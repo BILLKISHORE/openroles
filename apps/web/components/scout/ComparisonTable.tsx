@@ -12,7 +12,7 @@ function FitCell({ score }: { score: number | undefined }) {
   }
   return (
     <span className="flex items-center gap-3">
-      <span className="font-mono text-lg font-semibold tabular-nums">{score}</span>
+      <span className="font-heading text-3xl leading-none tabular-nums">{score}</span>
       <span className="grid gap-1">
         <span aria-hidden="true" className="block h-1.5 w-20 overflow-hidden rounded-sm bg-muted">
           <span className="block h-full bg-site-accent" style={{ width: `${score}%` }} />
@@ -31,7 +31,7 @@ export function ComparisonTable() {
     <section aria-labelledby="comparison-heading" className="mt-16">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 id="comparison-heading" className="text-3xl font-semibold tracking-tight sm:text-4xl">Comparison</h2>
+          <h2 id="comparison-heading" className="text-3xl sm:text-4xl">Comparison</h2>
           {comparison?.question ? <p className="mt-1 text-muted-foreground">For: {comparison.question}</p> : null}
         </div>
         {comparison ? (
@@ -40,14 +40,14 @@ export function ComparisonTable() {
       </div>
       {!isLoaded ? <p role="status" className="text-muted-foreground">Loading…</p> : null}
       {isLoaded && !comparison ? (
-        <p data-testid="comparison-empty" className="border-t-2 border-foreground py-8 text-muted-foreground">
+        <p data-testid="comparison-empty" className="border-t border-line-strong py-8 text-muted-foreground">
           Nothing to compare yet. Ask Scout about roles above. Every value in this table comes from a
           company&apos;s own careers agent.
         </p>
       ) : null}
       {comparison ? (
-        <div className="overflow-x-auto border-t-2 border-foreground" tabIndex={0} role="region" aria-labelledby="comparison-heading">
-          <table data-testid="comparison-table" className="w-full min-w-[860px] border-collapse text-left text-sm">
+        <div className="comparison-scroll border-t border-line-strong">
+          <table data-testid="comparison-table" className="comparison-table w-full border-collapse text-left text-sm">
             <thead>
               <tr>
                 {COLUMNS.map((column) => (
@@ -58,17 +58,17 @@ export function ComparisonTable() {
             <tbody>
               {comparison.rows.map((row) => (
                 <tr key={`${row.company}:${row.role_slug}`} className="align-top">
-                  <th scope="row" className="border-b border-border py-4 pr-4 font-heading text-base font-semibold">{row.company_name}</th>
-                  <td className="border-b border-border py-4 pr-4">
+                  <th scope="row" className="border-b border-border py-4 pr-4 font-heading text-xl">{row.company_name}</th>
+                  <td data-label="Role" className="border-b border-border py-4 pr-4">
                     <span className="block font-medium">{row.role_title}</span>
                     <span className="block text-muted-foreground">{row.location ?? ""}</span>
-                    <code className="font-mono text-xs text-muted-foreground">{row.role_slug}</code>
+                    <span className="text-xs text-muted-foreground">{row.role_slug}</span>
                   </td>
-                  <td className="border-b border-border py-4 pr-4 font-mono tabular-nums">{row.salary_range ?? "Not stated"}</td>
-                  <td className="border-b border-border py-4 pr-4">{yesNo(row.remote)}</td>
-                  <td className="border-b border-border py-4 pr-4">{yesNo(row.visa_sponsorship)}</td>
-                  <td className="border-b border-border py-4 pr-4"><FitCell score={row.fit_score} /></td>
-                  <td className="border-b border-border py-4">{row.gaps?.length ? row.gaps.join(", ") : "None listed"}</td>
+                  <td data-label="Salary range" className="border-b border-border py-4 pr-4 font-medium tabular-nums">{row.salary_range ?? "Not stated"}</td>
+                  <td data-label="Remote" className="border-b border-border py-4 pr-4">{yesNo(row.remote)}</td>
+                  <td data-label="Visa sponsorship" className="border-b border-border py-4 pr-4">{yesNo(row.visa_sponsorship)}</td>
+                  <td data-label="Fit" className="border-b border-border py-4 pr-4"><FitCell score={row.fit_score} /></td>
+                  <td data-label="Gaps" className="border-b border-border py-4">{row.gaps?.length ? row.gaps.join(", ") : "None listed"}</td>
                 </tr>
               ))}
             </tbody>

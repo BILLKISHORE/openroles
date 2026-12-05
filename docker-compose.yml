@@ -1,0 +1,20 @@
+# Local Postgres only. Production runs on the VPS through Dokploy (see docs, M3).
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-openroles}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-openroles-local-only}
+      POSTGRES_DB: ${POSTGRES_DB:-openroles}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - openroles-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-openroles} -d ${POSTGRES_DB:-openroles}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  openroles-pgdata:

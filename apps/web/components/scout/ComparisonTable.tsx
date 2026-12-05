@@ -58,7 +58,7 @@ export function ComparisonTable() {
             <tbody>
               {comparison.rows.map((row) => (
                 <tr key={`${row.company}:${row.role_slug}`} className="align-top">
-                  <th scope="row" className="border-b border-border py-4 pr-4 font-heading text-xl">{row.company_name}</th>
+                  <th scope="row" className="border-b border-border py-4 pr-4 font-heading text-xl font-normal">{row.company_name}</th>
                   <td data-label="Role" className="border-b border-border py-4 pr-4">
                     <span className="block font-medium">{row.role_title}</span>
                     <span className="block text-muted-foreground">{row.location ?? ""}</span>

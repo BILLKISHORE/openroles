@@ -57,7 +57,7 @@ export default async function HowItWorksPage() {
             <tbody>
               {PARTIES.map((party) => (
                 <tr key={party.who} className="align-top">
-                  <th scope="row" className="border-b border-border py-4 pr-4 font-heading text-lg">{party.who}</th>
+                  <th scope="row" className="border-b border-border py-4 pr-4 font-heading text-xl font-normal">{party.who}</th>
                   <td className="border-b border-border py-4 pr-4">{party.sees}</td>
                   <td className="border-b border-border py-4">{party.never}</td>
                 </tr>

@@ -1,4 +1,4 @@
-"""FastAPI application: health check and careers API. LLM proxy in a later milestone."""
+"""FastAPI application: health check, careers API and the LLM proxy the sites pay for."""
 
 import logging
 
@@ -12,6 +12,7 @@ from app.careers.responses import register_error_handlers
 from app.careers.routes import router as careers_router
 from app.config import Settings, get_settings
 from app.db.session import get_engine
+from app.llm_proxy.routes import register_llm_proxy
 
 logger = logging.getLogger(__name__)
 
@@ -60,6 +61,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     register_error_handlers(app)
     app.include_router(careers_router)
+    register_llm_proxy(app, settings)
     return app
 
 

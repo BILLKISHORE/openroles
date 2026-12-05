@@ -71,7 +71,7 @@ Only a HOCON subset parses in the browser: comments, quoted or bare keys, triple
 - `effect`: `read` and `write` run at once with no dialog. Only `irreversible` waits for the visitor. The model cannot change the mark. Upstream itself notes the `write` gap against spec section 3.1.
 - `inputSchema`: object schema, small keyword subset, no `pattern`, extra keys always rejected, `format` only `date` or `email`.
 - Refuse by returning `{ok: false, reason}`. A thrown error or timeout becomes a receipt with status `unknown`, which the agent must not retry.
-- Receipts: `succeeded` (check `result.ok`), `cancelled`, `unknown`. Each call gets a `requestId` in `execute`'s context. I pass it to the applications API as the idempotency key.
+- Receipts: `succeeded` (check `result.ok`), `cancelled`, `unknown`. Each call gets a `requestId` in `execute`'s context, built as `<random UUID>:<index in the call>` (`runner.js:377`, `actions.js`) `[read]`. It is unique per call but not a bare UUID, so the action derives the API's `request_id` (a `uuid` column) from it in M4, or the column becomes text.
 - Results are capped at 64 KB and last one turn.
 - The runtime imports the module by URL in the browser, so actions are plain ES modules in `public/`, never part of the Next bundle. Company actions call the careers API with `fetch`. Scout actions read and write `localStorage` and fire a DOM event that the React page listens for.
 

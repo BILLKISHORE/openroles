@@ -1,3 +1,5 @@
+import sitesData from "@/agents/sites.json";
+
 export const SITE_IDS = ["scout", "northwind", "kestrel", "brightline"] as const;
 
 export type SiteId = (typeof SITE_IDS)[number];
@@ -13,52 +15,20 @@ export interface SiteConfig {
   readonly id: SiteId;
   readonly kind: SiteKind;
   readonly name: string;
+  readonly shortName: string;
   readonly tagline: string;
   readonly network: string;
+  readonly frontAgent: string;
   readonly accent: SiteAccent;
   readonly originEnvVar: string;
 }
 
 export const DEMO_COMPANY_LABEL = "Demo company: fictional data";
 
-const SITES: Readonly<Record<SiteId, SiteConfig>> = {
-  scout: {
-    id: "scout",
-    kind: "scout",
-    name: "OpenRoles Scout",
-    tagline: "Ask every company's careers agent at once. No job board in the middle.",
-    network: "openroles_scout",
-    accent: { light: "#4338ca", dark: "#a5b4fc" },
-    originEnvVar: "ORIGIN_SCOUT",
-  },
-  northwind: {
-    id: "northwind",
-    kind: "company",
-    name: "Northwind Labs Careers",
-    tagline: "Developer tools for teams that ship every day.",
-    network: "northwind_careers",
-    accent: { light: "#0f766e", dark: "#5eead4" },
-    originEnvVar: "ORIGIN_NORTHWIND",
-  },
-  kestrel: {
-    id: "kestrel",
-    kind: "company",
-    name: "Kestrel Health Careers",
-    tagline: "Software that gives clinicians their time back.",
-    network: "kestrel_careers",
-    accent: { light: "#be123c", dark: "#fda4af" },
-    originEnvVar: "ORIGIN_KESTREL",
-  },
-  brightline: {
-    id: "brightline",
-    kind: "company",
-    name: "Brightline Fintech Careers",
-    tagline: "Payments infrastructure for small businesses.",
-    network: "brightline_careers",
-    accent: { light: "#b45309", dark: "#fcd34d" },
-    originEnvVar: "ORIGIN_BRIGHTLINE",
-  },
-};
+// One source of truth, shared with scripts/build-agents.mjs.
+const SITES: Readonly<Record<SiteId, SiteConfig>> = Object.fromEntries(
+  SITE_IDS.map((id) => [id, { id, ...(sitesData[id] as Omit<SiteConfig, "id">) }]),
+) as Record<SiteId, SiteConfig>;
 
 function isSiteId(value: string): value is SiteId {
   return (SITE_IDS as readonly string[]).includes(value);

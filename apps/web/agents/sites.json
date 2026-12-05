@@ -1,0 +1,46 @@
+{
+  "scout": {
+    "kind": "scout",
+    "name": "OpenRoles Scout",
+    "shortName": "OpenRoles Scout",
+    "tagline": "Ask every company's careers agent at once. No job board in the middle.",
+    "network": "openroles_scout",
+    "frontAgent": "scout",
+    "accent": { "light": "#4338ca", "dark": "#a5b4fc" },
+    "originEnvVar": "ORIGIN_SCOUT",
+    "referencePrefix": ""
+  },
+  "northwind": {
+    "kind": "company",
+    "name": "Northwind Labs Careers",
+    "shortName": "Northwind Labs",
+    "tagline": "Developer tools for teams that ship every day.",
+    "network": "northwind_careers",
+    "frontAgent": "careers_assistant",
+    "accent": { "light": "#0f766e", "dark": "#5eead4" },
+    "originEnvVar": "ORIGIN_NORTHWIND",
+    "referencePrefix": "NW"
+  },
+  "kestrel": {
+    "kind": "company",
+    "name": "Kestrel Health Careers",
+    "shortName": "Kestrel Health",
+    "tagline": "Software that gives clinicians their time back.",
+    "network": "kestrel_careers",
+    "frontAgent": "careers_assistant",
+    "accent": { "light": "#be123c", "dark": "#fda4af" },
+    "originEnvVar": "ORIGIN_KESTREL",
+    "referencePrefix": "KH"
+  },
+  "brightline": {
+    "kind": "company",
+    "name": "Brightline Fintech Careers",
+    "shortName": "Brightline Fintech",
+    "tagline": "Payments infrastructure for small businesses.",
+    "network": "brightline_careers",
+    "frontAgent": "careers_assistant",
+    "accent": { "light": "#b45309", "dark": "#fcd34d" },
+    "originEnvVar": "ORIGIN_BRIGHTLINE",
+    "referencePrefix": "BF"
+  }
+}

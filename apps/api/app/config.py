@@ -6,9 +6,10 @@ A deployed container has neither file and must set every variable.
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 from urllib.parse import urlsplit
 
-from pydantic import field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -27,6 +28,18 @@ class Settings(BaseSettings):
     origin_northwind: str
     origin_kestrel: str
     origin_brightline: str
+
+    # The LLM proxy the sites pay for. Without a key the API still starts and the proxy says so.
+    anthropic_api_key: SecretStr | None = None
+    anthropic_model: str = "claude-opus-5-5"
+    anthropic_effort: Literal["low", "medium", "high", "xhigh", "max"] = "low"
+    llm_max_tokens: int = Field(default=2048, gt=0)
+    published_model_names: str = "alibaba/qwen3.8-flash"
+    llm_rate_limit_per_minute: int = Field(default=20, gt=0)
+    trusted_proxy_hops: int = Field(default=0, ge=0)
+    daily_token_budget: int = Field(default=2_000_000, ge=0)
+    ip_hash_salt: SecretStr = SecretStr("")
+    llm_max_request_bytes: int = Field(default=262_144, gt=0)
 
     @field_validator("database_url")
     @classmethod
@@ -56,6 +69,18 @@ class Settings(BaseSettings):
     @property
     def company_origins(self) -> dict[str, str]:
         return {slug: getattr(self, f"origin_{slug}") for slug in COMPANY_SLUGS}
+
+    @property
+    def anthropic_key(self) -> str | None:
+        """The key, or None when it is missing or blank."""
+        if self.anthropic_api_key is None:
+            return None
+        return self.anthropic_api_key.get_secret_value().strip() or None
+
+    @property
+    def published_models(self) -> list[str]:
+        """The model names the agent network files publish."""
+        return [name.strip() for name in self.published_model_names.split(",") if name.strip()]
 
 
 @lru_cache

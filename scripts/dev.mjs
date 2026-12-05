@@ -1,0 +1,87 @@
+// Start the API and the four sites for local development.
+//
+// Usage: pnpm dev
+// Reads .env at the repo root, or .env.example when there is no .env yet.
+// Each site is the same Next.js app with a different SITE_ID, host, port and build folder.
+
+import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const SITES = [
+  { id: "scout", originVar: "ORIGIN_SCOUT" },
+  { id: "northwind", originVar: "ORIGIN_NORTHWIND" },
+  { id: "kestrel", originVar: "ORIGIN_KESTREL" },
+  { id: "brightline", originVar: "ORIGIN_BRIGHTLINE" },
+];
+
+function loadEnv() {
+  const file = [".env", ".env.example"].map((name) => path.join(ROOT, name)).find(existsSync);
+  if (!file) {
+    throw new Error("No .env or .env.example at the repo root.");
+  }
+  process.loadEnvFile(file);
+  return file;
+}
+
+function originOf(name) {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`${name} is not set. See .env.example.`);
+  }
+  return new URL(value);
+}
+
+function start(label, command, args, options) {
+  const child = spawn(command, args, { stdio: ["ignore", "pipe", "pipe"], ...options });
+  const prefix = `[${label}] `;
+  for (const stream of [child.stdout, child.stderr]) {
+    stream.setEncoding("utf8");
+    stream.on("data", (chunk) => {
+      for (const line of chunk.split("\n")) {
+        if (line.trim()) process.stdout.write(`${prefix}${line}\n`);
+      }
+    });
+  }
+  child.on("exit", (code) => {
+    process.stdout.write(`${prefix}exited with code ${code}\n`);
+    shutdown(code ?? 1);
+  });
+  return child;
+}
+
+const children = [];
+let stopping = false;
+
+function shutdown(code) {
+  if (stopping) return;
+  stopping = true;
+  for (const child of children) child.kill("SIGTERM");
+  process.exitCode = code;
+}
+
+const envFile = loadEnv();
+process.stdout.write(`Using ${path.relative(ROOT, envFile)}\n`);
+
+const api = originOf("API_ORIGIN");
+children.push(start("api", "uv", [
+  "run", "uvicorn", "app.main:app", "--factory", "--reload", "--host", api.hostname, "--port", api.port,
+], { cwd: path.join(ROOT, "apps/api"), env: process.env }));
+
+for (const site of SITES) {
+  const origin = originOf(site.originVar);
+  // URL.hostname keeps the brackets of an IPv6 address; next dev wants it bare.
+  const host = origin.hostname.replace(/^\[|\]$/g, "");
+  children.push(start(site.id, "pnpm", [
+    "exec", "next", "dev", "--hostname", host, "--port", origin.port,
+  ], {
+    cwd: path.join(ROOT, "apps/web"),
+    env: { ...process.env, SITE_ID: site.id, NEXT_DIST_DIR: `.next-${site.id}` },
+  }));
+  process.stdout.write(`${site.id}: ${origin.origin}\n`);
+}
+
+process.on("SIGINT", () => shutdown(0));
+process.on("SIGTERM", () => shutdown(0));

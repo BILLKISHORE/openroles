@@ -2,23 +2,6 @@
 
 import { CareersClient } from "./careers-client.js";
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-
-/**
- * Turn the runtime's request id, "<uuid>:<index>", into the API's idempotency key.
- *
- * :param requestId: The id the runtime gave this call.
- * :return: The UUID part.
- * :raises Error: When the id holds no UUID. Nothing is sent without an idempotency key.
- */
-export function idempotencyKey(requestId) {
-  const candidate = String(requestId || "").split(":")[0];
-  if (!UUID.test(candidate)) {
-    throw new Error("This request has no valid ID, so the application was not sent.");
-  }
-  return candidate.toLowerCase();
-}
-
 /**
  * Submit the application and return a receipt without the candidate's own details.
  *

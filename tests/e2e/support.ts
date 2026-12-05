@@ -18,7 +18,9 @@ export const PRIVATE = {
 
 export interface RouterRequest {
   origin: string | null;
+  path: string;
   hasAuthorization: boolean;
+  authorization: string | null;
   agent: string;
   body: unknown;
 }

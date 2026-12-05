@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { PRIVATE, SITES, allow, assistantReady, consentCard, forgetRouterRequests, lastReply, routerRequests, say } from "./support";
 
+const API = "http://localhost:8000";
 const QUESTION = "Remote React roles that sponsor visas, above $80k";
 
 test.describe.configure({ mode: "serial" });
@@ -10,10 +11,13 @@ test("candidate fills a profile, compares roles across three companies and appli
   await forgetRouterRequests(page);
   const companyRequestsBeforeConsent: string[] = [];
   let hasAllowedAny = false;
-  page.on("request", (request) => {
+  // Every request from any page, frame or window in this browser, to a company or the API.
+  const outbound: { url: string; body: string }[] = [];
+  page.context().on("request", (request) => {
     const url = request.url();
     const isCompany = [SITES.northwind, SITES.kestrel, SITES.brightline].some((origin) => url.startsWith(origin));
     if (isCompany && !hasAllowedAny) companyRequestsBeforeConsent.push(url);
+    if (isCompany || url.startsWith(API)) outbound.push({ url, body: request.postData() ?? "" });
   });
 
   // Profile: shareable and private fields, typed by hand.
@@ -99,6 +103,13 @@ test("candidate fills a profile, compares roles across three companies and appli
     expect(everything).not.toContain(secret);
   }
   expect(everything).toContain("Chennai");
+
+  // Peers: the only request to a company or the API that holds a private value is the one
+  // application the candidate confirmed in Kestrel's own window. The phone never leaves.
+  const withPrivate = outbound.filter((request) => [PRIVATE.name, PRIVATE.email, "98765"].some((secret) => `${request.url} ${request.body}`.includes(secret)));
+  expect(withPrivate.map((request) => new URL(request.url).pathname)).toEqual(["/api/companies/kestrel/applications"]);
+  expect(JSON.stringify(outbound)).not.toContain("98765");
+  expect(outbound.some((request) => request.url.includes("/fit-check") && request.body.includes("Chennai"))).toBe(true);
 });
 
 test("declining a company contacts nothing there and the answer says so", async ({ page }) => {

@@ -8,7 +8,7 @@ Run everything:
 pnpm lint && pnpm typecheck && pnpm test          # 61 unit tests
 pnpm test:api                                      # 193 API tests, needs Postgres
 node scripts/check-all.mjs                         # upstream build and partner checks
-pnpm test:e2e                                      # 20 browser tests
+pnpm test:e2e                                      # 41 browser tests
 ```
 
 ## Section 6: interoperability checks
@@ -18,11 +18,11 @@ Live at `/conformance` on Scout. Each row is also asserted in `tests/e2e/conform
 | # | Check | Where it is implemented | Proof |
 |---|---|---|---|
 | 1 | Two-agent HOCON network and manifest on an HTTPS host | `apps/web/agents/*/network.hocon.tpl`, `agent-manifest.json.tpl`, `scripts/build-agents.mjs` | `/conformance` check 1; `tests/e2e/agent-files.spec.ts`; `check_partner.mjs` in `scripts/check-all.mjs` |
-| 2 | Runs on the default router, and on BYOK | manifests' `llm_router`; `apps/api/app/llm_proxy/` | `/conformance` check 2; `apps/api/tests/test_llm_proxy_api.py` |
+| 2 | Runs on the default router, and on BYOK | manifests' `llm_router`; `apps/api/app/llm_proxy/` | `/conformance` check 2; `tests/e2e/byok.spec.ts` (key pasted in the settings panel goes only to the BYOK router); `apps/api/tests/test_llm_proxy_api.py` |
 | 3 | Internal agent call and a registered site action | `scout` calls `comparer`; `agents/scout/agent/site-actions.js` | `/conformance` check 3; `tests/e2e/company-chat.spec.ts` (fit_reviewer) |
 | 4 | After approval, load an exact named network from a second origin and run it locally | Scout's `tools` and `allowed_peers`; runtime | `/conformance` check 4; `tests/e2e/scout-flow.spec.ts` (three consent cards, nothing fetched before Allow) |
 | 5 | The second site never receives the key and cannot change the router | runtime; proxy CORS refuses `Authorization` | `/conformance` check 5; `test_llm_proxy_api.py` (Authorization never forwarded, preflight refused) |
-| 6 | Private context absent at the peer unless named | no `allow` rule in Scout's network; split storage | `/conformance` check 6; `scout-flow.spec.ts` (private values in no model request) |
+| 6 | Private context absent at the peer unless named | no `allow` rule in Scout's network; split storage | `/conformance` check 6; `scout-flow.spec.ts` (private values in no model request, and in no request to a company or the API except the confirmed application) |
 | 7 | Visible errors: invalid network, cycle, over-budget, denied origin | fixtures in `lib/conformance-fixtures.ts` | `/conformance` check 7; `lib/conformance-fixtures.test.ts` |
 
 ## MUST requirements by section

@@ -6,10 +6,40 @@
 // data-ns-slot children (components/assistant/AssistantSection.tsx).
 
 const SITE_BASE = `${location.origin}/`;
-// The upstream runtime decorates some labels with emoji and symbols. This site shows plain
-// text, so they are removed from the runtime's output as it is written. The runtime's
-// files stay untouched.
-const DECORATION = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]\s?/gu;
+// The upstream runtime decorates some of its own labels with emoji and long dashes. This
+// site shows plain text, so they are removed from the runtime's chrome as it is written.
+// Message text and the request quoted on a consent card are content, not chrome, and are
+// never changed: what the visitor reads there is exactly what was said or will be sent.
+// The runtime's files stay untouched.
+const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]\s?/gu;
+const LEADING_EMOJI = /^[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]+\s?/u;
+const SPACED_DASH = /\s[\u2014\u2013]\s/g;
+
+/**
+ * The plain form of one text node of the runtime's output, or the same text when the
+ * node is content.
+ *
+ * :param text: The text node.
+ * :return: The text to show.
+ */
+function plainText(text) {
+  const element = text.parentElement;
+  const value = text.nodeValue;
+  if (!element) return value;
+  if (!element.closest("#ns-msgs")) {
+    // Header, badges, settings and the agents panel.
+    return value.replace(EMOJI, "").replace(SPACED_DASH, ": ");
+  }
+  if (element.closest(".ns-consent-title")) {
+    return value.replace(LEADING_EMOJI, "");
+  }
+  // The runtime's warning sign before an error message it wrote itself.
+  const message = element.closest(".ns-msg");
+  if (message && message.firstChild === text) {
+    return value.replace(/^\u26A0\uFE0F?\s?/u, "");
+  }
+  return value;
+}
 
 export class AssistantMount {
   static engine = null;
@@ -31,7 +61,6 @@ export class AssistantMount {
         sandboxWorkerUrl: `${SITE_BASE}runtime/sandbox-worker.js`,
       });
       AssistantMount.keepTextPlain(document.querySelector("#agent-app"));
-      AssistantMount.keepTextPlain(document.body);
       AssistantMount.engine = booted.engine;
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;
@@ -52,7 +81,7 @@ export class AssistantMount {
   }
 
   /**
-   * Remove decorative emoji from the runtime's text, now and as it writes more.
+   * Remove decoration from the runtime's own labels, now and as it writes more.
    *
    * :param root: The element the runtime renders into.
    */
@@ -60,8 +89,7 @@ export class AssistantMount {
     const clean = (node) => {
       const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
       for (let text = walker.nextNode(); text; text = walker.nextNode()) {
-        // Typed text in inputs is not a text node, so a visitor's own message is never changed here.
-        const plain = text.nodeValue.replace(DECORATION, "").replace(/\s[\u2014\u2013]\s/g, ": ");
+        const plain = plainText(text);
         if (plain !== text.nodeValue) {
           text.nodeValue = plain;
         }

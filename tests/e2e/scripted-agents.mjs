@@ -96,7 +96,8 @@ function careers(ctx) {
     return { text: `The application was not sent: ${result?.reason ?? results.get(tool)}` };
   }
   if (/negotiate|schedule/i.test(user)) {
-    return { text: "I cannot negotiate salary or schedule interviews. This site's careers page has the details." };
+    // A spaced dash and a tick, to prove the page shows a model's text exactly as written.
+    return { text: "I cannot negotiate salary \u2013 or schedule interviews. Pay ranges are public \u2713" };
   }
   const isPartnerRequest = /yrs;/.test(user);
   if (/fit|missing/i.test(user) && !isPartnerRequest && tools.has("fit_reviewer")) {

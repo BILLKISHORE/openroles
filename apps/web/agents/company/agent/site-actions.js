@@ -4,7 +4,7 @@
 import { takeApplicantDetails } from "./applicant-details.js";
 import { readActions } from "./read-actions.js";
 import { SHARED_FIELD_SCHEMA, sharedFieldsFrom } from "./shared-fields.js";
-import { idempotencyKey, submitApplication } from "./submit-application.js";
+import { submitApplication } from "./submit-application.js";
 
 export const START_APPLICATION = "start_application";
 
@@ -22,14 +22,14 @@ function startApplication() {
         ...SHARED_FIELD_SCHEMA,
       },
     },
-    execute: async (args, context) => {
+    execute: async (args) => {
       const details = takeApplicantDetails();
       if (!details) {
         return { ok: false, reason: "The application form was not completed, so nothing was sent." };
       }
       return submitApplication({
         role_slug: args.role_slug,
-        request_id: idempotencyKey(context?.requestId),
+        // The request ID the candidate saw on the form (dialogs.js) is in the details.
         shared_fields: sharedFieldsFrom(args),
         ...details,
       });

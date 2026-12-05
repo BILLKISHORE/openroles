@@ -34,6 +34,8 @@ async function reviewApplication(item) {
     throw new Error("That role is no longer open.");
   }
   addStyles();
+  // Made here and shown on the form, so the receipt is bound to what the candidate reviewed.
+  const requestId = crypto.randomUUID();
   return new Promise((resolve) => {
     const dialog = document.createElement("dialog");
     dialog.className = "application-dialog";
@@ -41,10 +43,10 @@ async function reviewApplication(item) {
     const form = buildApplicationForm({
       role,
       shared: sharedFieldsFrom(item.arguments),
-      requestId: "Assigned when you send",
+      requestId,
       caller: "",
       onConfirm: (details) => {
-        holdApplicantDetails(details);
+        holdApplicantDetails({ ...details, request_id: requestId });
         dialog.close("confirm");
       },
       onCancel: () => dialog.close("decline"),

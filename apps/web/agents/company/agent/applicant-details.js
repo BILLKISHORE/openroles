@@ -6,7 +6,8 @@ let pending = null;
 /**
  * Keep the details for the next start_application call.
  *
- * :param details: candidate_name, candidate_email and cover_note from the dialog.
+ * :param details: candidate_name, candidate_email, cover_note and the request_id shown
+ *   on the form.
  */
 export function holdApplicantDetails(details) {
   pending = { ...details };

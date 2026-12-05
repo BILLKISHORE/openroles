@@ -18,7 +18,7 @@ function cors(request) {
   return {
     "Access-Control-Allow-Origin": request.headers.origin ?? "*",
     "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
-    "Access-Control-Allow-Headers": "content-type",
+    "Access-Control-Allow-Headers": "content-type, authorization",
     Vary: "Origin",
   };
 }
@@ -66,11 +66,16 @@ const server = createServer(async (request, response) => {
     response.writeHead(200, { ...headers, "Content-Type": "application/json" }).end(JSON.stringify(received));
     return;
   }
-  if (request.method === "POST" && url.pathname === "/v1/chat/completions") {
+  if (request.method === "GET" && url.pathname.endsWith("/v1/models")) {
+    response.writeHead(200, { ...headers, "Content-Type": "application/json" }).end(JSON.stringify({ object: "list", data: [{ id: "alibaba/qwen3.8-flash", object: "model" }] }));
+    return;
+  }
+  // /v1 is the site's paid router. /byok/v1 stands in for a visitor's own provider.
+  if (request.method === "POST" && url.pathname.endsWith("/v1/chat/completions")) {
     const text = await readBody(request);
     const body = JSON.parse(text);
     const reply = scriptedReply(body);
-    received.push({ origin: request.headers.origin ?? null, hasAuthorization: "authorization" in request.headers, agent: reply.agent, body });
+    received.push({ origin: request.headers.origin ?? null, path: url.pathname, hasAuthorization: "authorization" in request.headers, authorization: request.headers.authorization ?? null, agent: reply.agent, body });
     response.writeHead(200, { ...headers, "Content-Type": "text/event-stream", "Cache-Control": "no-cache" }).end(sse(reply));
     return;
   }

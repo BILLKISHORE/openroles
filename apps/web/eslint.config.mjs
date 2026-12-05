@@ -11,6 +11,9 @@ const eslintConfig = defineConfig([
     ".next/**",
     // One build folder per site in dev (scripts/dev.mjs).
     ".next-*/**",
+    // Upstream runtime, copied unchanged, and generated agent files.
+    "public/runtime/**",
+    "agent-sites/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

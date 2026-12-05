@@ -212,6 +212,13 @@ async function peerLoad(config) {
   const fetchedBefore = consent ? on(config.peer.origin, run.requests.slice(0, consent.requestsBefore)).length : -1;
   const ranLocally = run.modelCalls.some((call) => call.agent === "peer front agent" && call.url.startsWith(location.origin));
   let wrongName = "";
+  // The probe below contacts the peer, so it runs only when the visitor allowed that.
+  if (consent?.decision !== "allow") {
+    return result(false, [
+      consent ? `Consent asked for ${consent.label} at ${consent.host}: ${consent.decision}. Nothing was fetched from that origin.` : "No consent was requested.",
+      `The caller was told: ${run.text || run.error}`,
+    ], { consents: run.consents, requests: run.requests });
+  }
   try {
     const probe = new Engine({ originUrl: `${config.fixtures}/ok` });
     await probe.loadTop();

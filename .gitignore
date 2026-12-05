@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# build output
+.next*/
+out/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# generated agent files (rebuilt by scripts/build-agents.mjs)
+apps/web/public/sites/
+
+# env and secrets
+.env
+.env.*
+!.env.example
+
+# tooling
+.remember/
+.pytest_cache/
+.ruff_cache/
+coverage/
+htmlcov/
+.coverage
+playwright-report/
+test-results/
+.DS_Store

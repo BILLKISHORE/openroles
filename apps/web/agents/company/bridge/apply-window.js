@@ -7,7 +7,7 @@ import { buildApplicationForm } from "../agent/application-form.js";
 import { CareersClient } from "../agent/careers-client.js";
 import { SHARED_FIELD_SCHEMA, sharedFieldsFrom } from "../agent/shared-fields.js";
 import { SITE } from "../agent/site-config.js";
-import { idempotencyKey, submitApplication } from "../agent/submit-application.js";
+import { submitApplication } from "../agent/submit-application.js";
 
 function hostOf(origin) {
   try {
@@ -105,7 +105,10 @@ async function start(args, context) {
     args,
     role,
     shared: sharedFieldsFrom(args),
-    requestKey: idempotencyKey(context?.requestId),
+    // The key is made here, on this site's origin, once per window, and reused when the
+    // candidate retries. A calling site must not be able to choose it: a reused key
+    // would return someone else's receipt instead of filing this application.
+    requestKey: crypto.randomUUID(),
     caller: hostOf(context?.callerOrigin),
     done: false,
   };

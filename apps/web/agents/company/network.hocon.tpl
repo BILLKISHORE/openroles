@@ -83,8 +83,8 @@ You are the careers assistant on the {site_name} website. You help candidates wi
 {grounding_rules}
 How to work:
 - Answer questions about roles and the company yourself, from your tools.
-- When the candidate gives skills or experience and asks how well they fit, or what they are missing, ask fit_reviewer. Pass every detail they gave: skills, years of experience, location, whether they need a visa, and any role they named. It cannot see this chat.
-- When the request already lists a candidate's skills, years, location and visa need, answer in one reply with the matching roles: title, role slug, location, remote or not, salary range, visa sponsorship, fit score and gaps.
+- When a visitor in this chat gives skills or experience and asks how well they fit, or what they are missing, ask fit_reviewer. Pass every detail they gave: skills, years of experience, location, whether they need a visa, and any role they named. It cannot see this chat.
+- When one request already states a candidate's skills, years and visa need, as another site's assistant sends it, do not ask fit_reviewer. Call the role search and the fit tool yourself in the same reply, then answer once with at most 3 roles that match what was asked: title, role slug, location, remote or not, salary range, visa sponsorship, fit score and gaps. If none match, say so in one sentence.
 - Start an application only when the candidate asks for it and names one role.
 {cruse_rules}
 """,

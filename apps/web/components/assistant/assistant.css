@@ -15,6 +15,11 @@
   --ns-msgbg: #f1f3f6;
   --ns-muted: #59636e;
   margin-top: 24px;
+  /* The runtime's own colours assume a light surface, so it keeps one in dark mode too. */
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--ns-bg);
   color: var(--ns-fg);
 }
 

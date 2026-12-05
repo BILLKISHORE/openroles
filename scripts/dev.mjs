@@ -1,6 +1,7 @@
 // Start the API and the four sites for local development.
 //
-// Usage: pnpm dev
+// Usage: pnpm dev            development servers with reload
+//        pnpm start:prod     one production build, served as the four sites
 // Reads .env at the repo root, or .env.example when there is no .env yet.
 // Each site is the same Next.js app with a different SITE_ID, host, port and build folder.
 
@@ -71,9 +72,23 @@ if (built.status !== 0) {
   throw new Error("The agent files did not build. See the errors above.");
 }
 
+const isProd = process.argv.includes("--prod");
+const PROD_DIST = ".next-prod";
+if (isProd) {
+  // One build serves every site: SITE_ID is read per request, not at build time.
+  const build = spawnSync("pnpm", ["exec", "next", "build"], {
+    cwd: path.join(ROOT, "apps/web"),
+    stdio: "inherit",
+    env: { ...process.env, SITE_ID: "scout", NEXT_DIST_DIR: PROD_DIST },
+  });
+  if (build.status !== 0) {
+    throw new Error("The production build failed. See the errors above.");
+  }
+}
+
 const api = originOf("API_ORIGIN");
 children.push(start("api", "uv", [
-  "run", "uvicorn", "app.main:app", "--factory", "--reload", "--host", api.hostname, "--port", api.port,
+  "run", "uvicorn", "app.main:app", "--factory", ...(isProd ? [] : ["--reload"]), "--host", api.hostname, "--port", api.port,
 ], { cwd: path.join(ROOT, "apps/api"), env: process.env }));
 
 for (const site of SITES) {
@@ -81,10 +96,10 @@ for (const site of SITES) {
   // URL.hostname keeps the brackets of an IPv6 address; next dev wants it bare.
   const host = origin.hostname.replace(/^\[|\]$/g, "");
   children.push(start(site.id, "pnpm", [
-    "exec", "next", "dev", "--hostname", host, "--port", origin.port,
+    "exec", "next", isProd ? "start" : "dev", "--hostname", host, "--port", origin.port,
   ], {
     cwd: path.join(ROOT, "apps/web"),
-    env: { ...process.env, SITE_ID: site.id, NEXT_DIST_DIR: `.next-${site.id}` },
+    env: { ...process.env, SITE_ID: site.id, NEXT_DIST_DIR: isProd ? PROD_DIST : `.next-${site.id}` },
   }));
   process.stdout.write(`${site.id}: ${origin.origin}\n`);
 }

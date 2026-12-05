@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
+    "start:prod": "node scripts/dev.mjs --prod",
     "dev:web": "pnpm --filter web dev",
     "dev:api": "cd apps/api && uv run uvicorn app.main:app --factory --reload --host 127.0.0.1 --port 8000",
     "agents:build": "node scripts/build-agents.mjs",
@@ -23,6 +24,7 @@
     "test:api": "cd apps/api && uv run pytest"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2"
   }
 }

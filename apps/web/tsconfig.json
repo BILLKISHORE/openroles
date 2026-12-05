@@ -42,7 +42,9 @@
     ".next-scout/types/**/*.ts",
     ".next-scout/dev/types/**/*.ts",
     ".next-brightline/types/**/*.ts",
-    ".next-brightline/dev/types/**/*.ts"
+    ".next-brightline/dev/types/**/*.ts",
+    ".next-prod/types/**/*.ts",
+    ".next-prod/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

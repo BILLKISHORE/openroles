@@ -38,3 +38,4 @@ select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
 
 [tool.coverage.run]
 source = ["app"]
+concurrency = ["greenlet", "thread"]

@@ -1,4 +1,4 @@
-"""FastAPI application: health check for now, careers API and LLM proxy in later milestones."""
+"""FastAPI application: health check and careers API. LLM proxy in a later milestone."""
 
 import logging
 
@@ -8,6 +8,8 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.careers.responses import register_error_handlers
+from app.careers.routes import router as careers_router
 from app.config import Settings, get_settings
 from app.db.session import get_engine
 
@@ -29,6 +31,7 @@ async def database_is_up() -> bool:
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     app = FastAPI(title="OpenRoles API", version="0.1.0")
+    app.state.settings = settings
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.allowed_origins,
@@ -55,6 +58,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             }
         )
 
+    register_error_handlers(app)
+    app.include_router(careers_router)
     return app
 
 

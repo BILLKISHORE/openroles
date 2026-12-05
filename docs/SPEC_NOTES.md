@@ -117,9 +117,10 @@ Model name: the runtime sends the visitor's model, else the agent's, else the ne
 - The build accepts `http` only on `localhost`, `127.0.0.1` and `[::1]`. On loopback the runtime also copies a saved key into a host cookie shared across ports. Local plan: Scout on `http://localhost:3000`, Northwind, Kestrel and Brightline on `http://127.0.0.1:3001`, `:3002` and `:3003`, API on `http://localhost:8000`. Scout never shares a host name with a company. The three companies share one, which only matters in dev. `[::1]` cannot be used: Chrome ignores IPv6 literals in a CSP source list `[ran]`.
 - One image with `SITE_ID` at runtime: one `next build` started with `SITE_ID=kestrel` and then `SITE_ID=brightline` rendered each site, and an unknown id returned HTTP 500 `[ran]`. Pages read `SITE_ID` per request (`lib/current-site.ts`). `next.config` rewrites are fixed at build time `[assumed]`, so the per-site agent file mapping in M1 goes through `proxy.ts` (Next 16's name for middleware) or a route handler.
 
-## 11. Decisions I need from you
+## 11. Decisions (taken 2026-12-06, on your "keep going")
 
-1. **Applicant details in the company window.** Recommended: follow upstream. The candidate types name, email and phone in the company's own window, with browser autofill hints. Nothing private ever leaves Scout. The alternative (Scout hands the stored fields to the company window with `postMessage` after the click) saves typing but adds a cross-origin channel for personal data and custom code around the runtime's window prompt.
-2. **BYOK default.** Recommended: `byok_router` = hosted Otari (`https://api.otari.ai/api/v1`) and `llm_config.model_name` = `alibaba/qwen3.8-flash`, the upstream default. Visitors can still pick OpenRouter in the settings panel. The paid proxy ignores the name and runs Claude.
-3. **Footer label.** Recommended: "Demo company: fictional data".
-4. **Approve these notes** so M1 can start.
+1. **Applicant details in the company window.** Followed upstream: the candidate types name and email in the company's own window. Scout hands over nothing private.
+2. **BYOK default.** Hosted Otari with `alibaba/qwen3.8-flash`. Both are env vars (`BYOK_ROUTER_URL`, `BYOK_MODEL_NAME`).
+3. **Footer label.** "Demo company: fictional data".
+
+Later findings are in `docs/ARCHITECTURE.md` (known limits) and `tasks/lessons.md`.

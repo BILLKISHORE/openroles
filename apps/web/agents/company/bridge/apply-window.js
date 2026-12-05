@@ -27,7 +27,11 @@ function addStyles() {
   document.body.classList.add("application-window");
 }
 
-function showReceipt(main, receipt) {
+// The calling page closes this window as soon as the action returns. So the receipt is
+// shown first, and the result goes back when the candidate has seen it.
+const RECEIPT_SECONDS = 20;
+
+function showReceipt(state, receipt) {
   const box = document.createElement("section");
   box.className = "application-receipt";
   const heading = document.createElement("h2");
@@ -37,9 +41,23 @@ function showReceipt(main, receipt) {
   reference.className = "application-reference";
   reference.textContent = receipt.reference;
   const text = document.createElement("p");
-  text.textContent = `Your application for ${receipt.role_title} is with ${receipt.company}. Keep this reference. You can close this window and go back to the chat.`;
-  box.append(heading, reference, text);
-  main.replaceChildren(box);
+  text.textContent = `Your application for ${receipt.role_title} is with ${receipt.company}. Keep this reference. The chat on ${state.caller} gets the reference and the role, not your details.`;
+  const actions = document.createElement("p");
+  actions.className = "application-actions";
+  const back = document.createElement("button");
+  back.type = "button";
+  back.className = "application-confirm";
+  back.textContent = "Back to the chat";
+  const note = document.createElement("p");
+  note.className = "application-demo";
+  note.textContent = `This window closes by itself in ${RECEIPT_SECONDS} seconds.`;
+  const finish = () => state.resolve(receipt);
+  back.addEventListener("click", finish);
+  window.addEventListener("pagehide", finish);
+  setTimeout(finish, RECEIPT_SECONDS * 1000);
+  actions.append(back);
+  box.append(heading, reference, text, actions, note);
+  state.main.replaceChildren(box);
   heading.focus();
 }
 
@@ -63,8 +81,7 @@ async function send(state, details) {
     return;
   }
   state.done = true;
-  showReceipt(state.main, receipt);
-  state.resolve(receipt);
+  showReceipt(state, receipt);
 }
 
 function cancel(state) {

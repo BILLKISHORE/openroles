@@ -19,6 +19,10 @@
     "lint": "pnpm --filter web lint",
     "typecheck": "pnpm --filter web typecheck",
     "test": "pnpm --filter web test",
+    "test:e2e": "LLM_ROUTER_URL=http://127.0.0.1:8787/v1 node scripts/build-agents.mjs && playwright test",
     "test:api": "cd apps/api && uv run pytest"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
   }
 }

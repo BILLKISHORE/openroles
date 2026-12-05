@@ -115,7 +115,7 @@ Model name: the runtime sends the visitor's model, else the agent's, else the ne
 - `runtime/sandbox-worker.js`: `Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'`.
 - Page CSP: allow our API and the BYOK routers in `connect-src`, and each partner origin in `connect-src` and `frame-src`. The runtime works under Trusted Types with the policy name `agentify-website`. Whether Next.js itself runs under `require-trusted-types-for 'script'` is `[assumed]` no. I will test it in M1 and report.
 - The build accepts `http` only on `localhost`, `127.0.0.1` and `[::1]`. On loopback the runtime also copies a saved key into a host cookie shared across ports. Local plan: Scout on `http://localhost:3000`, Northwind on `http://127.0.0.1:3001`, Kestrel on `http://[::1]:3002`, Brightline on `http://127.0.0.1:3003`, API on `http://localhost:8000`. Scout never shares a host name with a company. Two companies share one, which only matters in dev.
-- One image with `SITE_ID` at runtime: `next.config` rewrites are fixed at build time `[assumed]`, so the per-site file mapping goes through a runtime path (middleware or a route handler). I verify this in M0.
+- One image with `SITE_ID` at runtime: one `next build` started with `SITE_ID=kestrel` and then `SITE_ID=brightline` rendered each site, and an unknown id returned HTTP 500 `[ran]`. Pages read `SITE_ID` per request (`lib/current-site.ts`). `next.config` rewrites are fixed at build time `[assumed]`, so the per-site agent file mapping in M1 goes through `proxy.ts` (Next 16's name for middleware) or a route handler.
 
 ## 11. Decisions I need from you
 

@@ -5,8 +5,9 @@ import { notFound } from "next/navigation";
 import { PageShell } from "@/components/site/PageShell";
 import { Button } from "@/components/ui/button";
 import { fetchRole } from "@/lib/careers/api";
-import { formatPostedDate, formatSalaryRange, seniorityLabel } from "@/lib/careers/format";
 import { currentSite } from "@/lib/current-site";
+import { requireSiteKind } from "@/lib/require-site";
+import { formatPostedDate, formatSalaryRange, seniorityLabel } from "@/lib/careers/format";
 
 interface RolePageProps {
   params: Promise<{ slug: string }>;
@@ -35,10 +36,7 @@ function SkillList({ title, skills }: { title: string; skills: readonly string[]
 }
 
 export default async function RolePage({ params }: RolePageProps) {
-  const site = await currentSite();
-  if (site.kind !== "company") {
-    notFound();
-  }
+  const site = await requireSiteKind("company");
   const role = await fetchRole(site.id, (await params).slug);
   if (!role) {
     notFound();

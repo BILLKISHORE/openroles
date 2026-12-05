@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 
 import { RoleFiltersForm } from "@/components/roles/RoleFiltersForm";
 import { RoleList } from "@/components/roles/RoleList";
 import { PageShell } from "@/components/site/PageShell";
 import { fetchRoles } from "@/lib/careers/api";
+import { requireSiteKind } from "@/lib/require-site";
 import { parseRoleFilters } from "@/lib/careers/format";
-import { currentSite } from "@/lib/current-site";
 
 interface RolesPageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -15,10 +14,7 @@ interface RolesPageProps {
 export const metadata: Metadata = { title: "Open roles" };
 
 export default async function RolesPage({ searchParams }: RolesPageProps) {
-  const site = await currentSite();
-  if (site.kind !== "company") {
-    notFound();
-  }
+  const site = await requireSiteKind("company");
   const filters = parseRoleFilters(await searchParams);
   const roles = await fetchRoles(site.id, filters);
   const isFiltered = Object.keys(filters).length > 0;

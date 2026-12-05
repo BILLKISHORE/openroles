@@ -1,0 +1,126 @@
+// Mounts the assistant in the page's assistant section. Adapted from the upstream skill's
+// templates/site.js. The four sites share this file; each site's own words and dialogs
+// come from its /agent/dialogs.js.
+//
+// The page needs the mount markup: #assistant-status and #agent-app with its
+// data-ns-slot children (components/assistant/AssistantSection.tsx).
+
+const SITE_BASE = `${location.origin}/`;
+
+export class AssistantMount {
+  static engine = null;
+  static site = { GREETING: "", reviewers: {} };
+
+  /**
+   * Boot the runtime and report the result in the status line.
+   *
+   * :return: The runtime engine, or null when boot failed.
+   */
+  static async start() {
+    const status = document.querySelector("#assistant-status");
+    try {
+      AssistantMount.site = await import(`${SITE_BASE}agent/dialogs.js`);
+      // Load the runtime here, so a missing or broken runtime is reported too.
+      const { boot } = await import(`${SITE_BASE}runtime/index.js`);
+      const booted = await boot("#agent-app", {
+        originUrl: SITE_BASE,
+        sandboxWorkerUrl: `${SITE_BASE}runtime/sandbox-worker.js`,
+      });
+      AssistantMount.engine = booted.engine;
+      AssistantMount.defaultReview = booted.engine.onActionConfirm;
+      booted.engine.onActionConfirm = AssistantMount.review;
+      AssistantMount.defaultConsent = booted.engine.onConsent;
+      booted.engine.onConsent = AssistantMount.consent;
+      status.textContent = "Assistant connected to this page.";
+      status.dataset.state = "ready";
+      AssistantMount.greet();
+      document.dispatchEvent(new CustomEvent("assistant:ready"));
+      return booted.engine;
+    } catch (error) {
+      // The page must keep working without the assistant.
+      status.textContent = "The assistant could not load. You can still use the page directly.";
+      status.dataset.state = "failed";
+      console.error("Assistant startup failed", error);
+      return null;
+    }
+  }
+
+  /**
+   * Replace the runtime's general first chat message with the site's greeting.
+   */
+  static greet() {
+    const first = document.querySelector("#ns-msgs .ns-msg.bot");
+    if (first && AssistantMount.site.GREETING) {
+      first.textContent = AssistantMount.site.GREETING;
+    }
+  }
+
+  /**
+   * Ask the visitor to confirm actions before they run. One of this page's own actions
+   * with a reviewer in /agent/dialogs.js gets this site's dialog. Anything else, such as
+   * a partner site's action, gets the runtime's own dialog.
+   *
+   * :param items: The actions waiting for confirmation, each with action, origin, effect
+   *   and arguments.
+   * :return: True when the visitor confirms.
+   * :raises Error: The site's reason when its own check refuses the action, or when a chat
+   *   form bundles one of this page's reviewed actions with other actions.
+   */
+  static async review(items) {
+    const reviewers = AssistantMount.site.reviewers || {};
+    const isOwn = (item) => item.origin === location.origin && Object.hasOwn(reviewers, item.action);
+    if (items.length > 1 && items.some(isOwn)) {
+      throw new Error("Nothing ran. That action needs its own confirmation, so ask the assistant to do it on its own.");
+    }
+    let confirmed = false;
+    if (items.length === 1 && isOwn(items[0])) {
+      confirmed = await reviewers[items[0].action](items[0]);
+    } else {
+      confirmed = await AssistantMount.defaultReview(items);
+    }
+    AssistantMount.keepFocusInChat();
+    return confirmed;
+  }
+
+  /**
+   * Show the partner consent card, name it for screen readers and focus its title.
+   *
+   * :param info: The runtime's consent request.
+   * :return: "allow", "always" or "decline".
+   */
+  static async consent(info) {
+    const answer = AssistantMount.defaultConsent(info);
+    AssistantMount.focusConsentCard();
+    const decision = await answer;
+    AssistantMount.keepFocusInChat();
+    return decision;
+  }
+
+  static focusConsentCard() {
+    const cards = document.querySelectorAll("#ns-msgs .ns-consent");
+    const card = cards[cards.length - 1];
+    const title = card ? card.querySelector(".ns-consent-title") : null;
+    if (!title) {
+      return;
+    }
+    card.setAttribute("role", "group");
+    card.setAttribute("aria-label", title.textContent);
+    // A visitor typing in the page's own form keeps focus, and their keystrokes.
+    const active = document.activeElement;
+    if (active && active !== document.body && !active.closest("#agent-app")) {
+      return;
+    }
+    // Enter cannot activate a title, so a stray Enter answers nothing.
+    title.tabIndex = -1;
+    title.focus();
+  }
+
+  static keepFocusInChat() {
+    if (document.activeElement === document.body || document.activeElement === null) {
+      document.querySelector("#ns-input")?.focus();
+    }
+  }
+}
+
+// components/assistant/AssistantSection.tsx imports this module and calls start() each
+// time the section mounts, so the assistant also boots after a client-side navigation.

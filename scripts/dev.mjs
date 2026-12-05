@@ -4,7 +4,7 @@
 // Reads .env at the repo root, or .env.example when there is no .env yet.
 // Each site is the same Next.js app with a different SITE_ID, host, port and build folder.
 
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -64,6 +64,12 @@ function shutdown(code) {
 
 const envFile = loadEnv();
 process.stdout.write(`Using ${path.relative(ROOT, envFile)}\n`);
+
+// The sites need their agent files before the first request.
+const built = spawnSync(process.execPath, [path.join(ROOT, "scripts", "build-agents.mjs")], { stdio: "inherit", env: process.env });
+if (built.status !== 0) {
+  throw new Error("The agent files did not build. See the errors above.");
+}
 
 const api = originOf("API_ORIGIN");
 children.push(start("api", "uv", [

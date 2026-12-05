@@ -15,6 +15,12 @@ function apiOrigin(): string {
   return value;
 }
 
+/** The paid router's origin, when it is not the API itself (LLM_ROUTER_URL, used by tests). */
+function routerOrigins(): string[] {
+  const router = process.env.LLM_ROUTER_URL;
+  return router ? [new URL(router).origin] : [];
+}
+
 function partnerOrigins(siteId: SiteId): string[] {
   if (getSite(siteId).kind !== "scout") {
     return [];
@@ -46,6 +52,7 @@ function servePage(request: NextRequest, siteId: SiteId): NextResponse {
     isDev: process.env.NODE_ENV === "development",
     apiOrigin: apiOrigin(),
     partnerOrigins: partnerOrigins(siteId),
+    extraConnectOrigins: routerOrigins(),
   });
   const headers = new Headers(request.headers);
   headers.set("x-nonce", nonce);

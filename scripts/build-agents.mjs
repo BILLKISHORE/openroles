@@ -105,7 +105,7 @@ function writeManifest(site, sites, dir, values, network, settings) {
   // the two lists differ.
   manifest.networks[0].sample_queries = network.metadata.sample_queries;
   manifest.llm_router = {
-    base_url: `${settings.apiOrigin}/v1`,
+    base_url: settings.llmRouter,
     publisher_funded: true,
     mock: false,
     byok_router: settings.byokRouter,
@@ -151,6 +151,8 @@ async function main() {
   if (!existsSync(UPSTREAM_BUILD)) throw new Error(`Missing ${UPSTREAM_BUILD}.`);
   const settings = {
     apiOrigin: originFromEnv("API_ORIGIN"),
+    // The site's paid router. Tests point it at a scripted router with LLM_ROUTER_URL.
+    llmRouter: process.env.LLM_ROUTER_URL || `${originFromEnv("API_ORIGIN")}/v1`,
     byokRouter: process.env.BYOK_ROUTER_URL,
     modelName: process.env.BYOK_MODEL_NAME,
   };

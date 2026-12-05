@@ -23,6 +23,8 @@ export interface CspOptions {
   readonly apiOrigin: string;
   /** Partner sites this site's agents call: their files are fetched and their bridge framed. */
   readonly partnerOrigins: readonly string[];
+  /** Other origins the page may call, such as a separate model router. */
+  readonly extraConnectOrigins?: readonly string[];
 }
 
 function join(directives: readonly (readonly string[])[]): string {
@@ -37,7 +39,7 @@ export function pageCsp(options: CspOptions): string {
     ["style-src", "'self'", "'unsafe-inline'"],
     ["img-src", "'self'", "data:", "blob:"],
     ["font-src", "'self'", "data:"],
-    ["connect-src", "'self'", options.apiOrigin, ...BYOK_PROVIDER_ORIGINS, ...options.partnerOrigins],
+    ["connect-src", "'self'", options.apiOrigin, ...(options.extraConnectOrigins ?? []), ...BYOK_PROVIDER_ORIGINS, ...options.partnerOrigins],
     ["frame-src", ...(options.partnerOrigins.length ? options.partnerOrigins : ["'none'"])],
     ["worker-src", "'self'", "blob:"],
     ["object-src", "'none'"],

@@ -10,6 +10,8 @@
     "dev": "node scripts/dev.mjs",
     "dev:web": "pnpm --filter web dev",
     "dev:api": "cd apps/api && uv run uvicorn app.main:app --factory --reload --host 127.0.0.1 --port 8000",
+    "agents:build": "node scripts/build-agents.mjs",
+    "agents:check": "node scripts/build-agents.mjs --check && node scripts/check-upstream.mjs",
     "db:up": "docker compose up -d --wait postgres",
     "db:down": "docker compose down",
     "db:migrate": "cd apps/api && uv run alembic upgrade head",

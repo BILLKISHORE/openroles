@@ -29,7 +29,7 @@ pnpm dev          # API and the four sites
 |---|---|
 | OpenRoles Scout | http://localhost:3000 |
 | Northwind Labs | http://127.0.0.1:3001 |
-| Kestrel Health | http://[::1]:3002 |
+| Kestrel Health | http://127.0.0.1:3002 |
 | Brightline Fintech | http://127.0.0.1:3003 |
 | API health | http://localhost:8000/health |
 

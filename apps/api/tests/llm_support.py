@@ -41,7 +41,7 @@ def make_settings(**overrides: Any) -> Settings:
         "llm_rate_limit_per_minute": 20,
         "trusted_proxy_hops": 0,
         "daily_token_budget": 2_000_000,
-        "ip_hash_salt": "test-salt",
+        "ip_hash_salt": "test-salt-0123456789",
         "llm_max_request_bytes": 262_144,
     }
     return Settings(_env_file=None, **{**values, **overrides})

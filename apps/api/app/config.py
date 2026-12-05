@@ -9,11 +9,12 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 ASYNC_DRIVER_PREFIX = "postgresql+asyncpg://"
+MIN_SALT_LENGTH = 16
 COMPANY_SLUGS = ("northwind", "kestrel", "brightline")
 
 
@@ -33,7 +34,7 @@ class Settings(BaseSettings):
     anthropic_api_key: SecretStr | None = None
     anthropic_model: str = "claude-opus-5-5"
     anthropic_effort: Literal["low", "medium", "high", "xhigh", "max"] = "low"
-    llm_max_tokens: int = Field(default=2048, gt=0)
+    llm_max_tokens: int = Field(default=4096, gt=0)
     published_model_names: str = "alibaba/qwen3.8-flash"
     llm_rate_limit_per_minute: int = Field(default=20, gt=0)
     trusted_proxy_hops: int = Field(default=0, ge=0)
@@ -60,6 +61,17 @@ class Settings(BaseSettings):
         if not is_origin:
             raise ValueError(f'"{value}" must be an origin: scheme, host and port only')
         return value
+
+    @model_validator(mode="after")
+    def require_salt_with_key(self) -> "Settings":
+        """The usage ledger stores a keyed hash of each IP, so the proxy needs a real salt."""
+        has_key = bool(self.anthropic_api_key and self.anthropic_api_key.get_secret_value().strip())
+        if has_key and len(self.ip_hash_salt.get_secret_value()) < MIN_SALT_LENGTH:
+            raise ValueError(
+                f"IP_HASH_SALT must be at least {MIN_SALT_LENGTH} characters when "
+                "ANTHROPIC_API_KEY is set"
+            )
+        return self
 
     @property
     def allowed_origins(self) -> list[str]:

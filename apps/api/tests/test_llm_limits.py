@@ -1,4 +1,5 @@
 import hashlib
+import hmac
 
 from app.limits.client_ip import client_ip, hash_ip
 from app.limits.rate_limit import SlidingWindowRateLimiter
@@ -71,8 +72,10 @@ def test_client_ip_falls_back_to_the_peer_when_forwarded_for_is_too_short_or_mis
     assert client_ip(None, None, trusted_hops=0) == "unknown"
 
 
-def test_hash_ip_is_the_sha256_of_ip_plus_salt_and_never_the_raw_ip():
+def test_hash_ip_is_a_keyed_hash_and_never_the_raw_ip():
     hashed = hash_ip("1.2.3.4", "pepper")
 
-    assert hashed == hashlib.sha256(b"1.2.3.4pepper").hexdigest()
+    expected = hmac.new(b"pepper", b"1.2.3.4", hashlib.sha256).hexdigest()
+    assert hashed == expected
     assert "1.2.3.4" not in hashed
+    assert hash_ip("1.2.3.4", "other-salt") != hashed

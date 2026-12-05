@@ -177,7 +177,7 @@ async def test_usage_is_added_to_the_ledger_under_the_origin_and_hashed_ip():
 
     await post(make_app(FakeLlmClient(), ledger, settings), headers={"X-Forwarded-For": "7.7.7.7"})
 
-    assert ledger.records == [(SCOUT["Origin"], hash_ip("7.7.7.7", "test-salt"), 12, 5)]
+    assert ledger.records == [(SCOUT["Origin"], hash_ip("7.7.7.7", "test-salt-0123456789"), 12, 5)]
 
 
 async def test_a_failing_ledger_write_still_delivers_the_reply(caplog):

@@ -1,6 +1,7 @@
 """Which address a request came from, and the salted hash stored in its place."""
 
 import hashlib
+import hmac
 
 UNKNOWN_IP = "unknown"
 
@@ -20,4 +21,5 @@ def client_ip(peer: str | None, forwarded_for: str | None, trusted_hops: int) ->
 
 
 def hash_ip(ip: str, salt: str) -> str:
-    return hashlib.sha256(f"{ip}{salt}".encode()).hexdigest()
+    """A keyed hash of the address. Without the secret salt it cannot be matched to an IP."""
+    return hmac.new(salt.encode(), ip.encode(), hashlib.sha256).hexdigest()

@@ -31,7 +31,7 @@ export default defineConfig({
       url: "http://127.0.0.1:3003/agent-manifest.json",
       reuseExistingServer: true,
       timeout: 180_000,
-      env: { LLM_ROUTER_URL: "http://127.0.0.1:8787/v1" },
+      env: { LLM_ROUTER_URL: "http://127.0.0.1:8787/v1", BYOK_ROUTER_URL: "http://127.0.0.1:8787/byok/v1" },
     },
   ],
 });

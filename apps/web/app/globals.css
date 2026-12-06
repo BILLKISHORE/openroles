@@ -4,40 +4,19 @@
 
 @custom-variant dark (@media (prefers-color-scheme: dark));
 
-/* Per-site accent. The root layout sets --site-accent-light and --site-accent-dark from lib/site.ts. */
-:root {
-  --site-accent: var(--site-accent-light);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --site-accent: var(--site-accent-dark);
-  }
-}
-
 @theme inline {
   --color-site-accent: var(--site-accent);
-  --color-surface: var(--surface);
-  --color-line-strong: var(--line-strong);
-  --shadow-slip: var(--shadow-slip);
+  --color-field: var(--field);
+  --color-on-field: var(--on-field);
+  --color-tint: var(--tint);
+  --color-rule: var(--rule);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-heading: var(--font-instrument-serif), ui-serif, Georgia, "Times New Roman", serif;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -54,84 +33,10 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
-
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
-  }
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 10px;
 }
 
 @layer base {
@@ -147,7 +52,7 @@
 }
 @layer base {
   :focus-visible {
-    outline: 3px solid var(--site-accent);
+    outline: 3px solid var(--focus);
     outline-offset: 2px;
   }
   h1, h2, h3 {
@@ -167,57 +72,157 @@
   }
 }
 
-/* OpenRoles palette. White paper, blue-black ink and cool grey surfaces. Each site's
-   accent (lib/site.ts) is used only for actions, links and fit scores. */
+/* OpenRoles tokens, from docs/STYLE.md. Three kinds of surface: paper, ink and the site's
+   own colour field. The root layout sets --site-accent-light and --site-accent-dark. */
 :root {
-  --background: #ffffff;
-  --foreground: #14171f;
-  --card: #ffffff;
-  --card-foreground: #14171f;
-  --popover: #ffffff;
-  --popover-foreground: #14171f;
-  --primary: var(--site-accent-light);
-  --primary-foreground: #ffffff;
-  --secondary: #eef1f5;
-  --secondary-foreground: #14171f;
-  --muted: #f2f4f7;
-  --muted-foreground: #556070;
-  --accent: #eef1f5;
-  --accent-foreground: #14171f;
+  --paper: #ffffff;
+  --ink: #14171f;
+  --ink-muted: #4b5563;
+  --accent-text: var(--site-accent-light);
+  --field: var(--site-accent-light);
+  --on-field: #ffffff;
+  --tint: color-mix(in oklab, var(--field) 10%, var(--paper));
   --destructive: #b42318;
-  --border: #dde2ea;
-  --input: #c3cad6;
-  --ring: var(--site-accent-light);
-  --surface: #f6f7f9;
-  --line-strong: #14171f;
-  --radius: 0.5rem;
-  --shadow-slip: 0 1px 0 rgb(20 23 31 / 4%), 0 18px 40px -18px rgb(20 23 31 / 28%);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0f1218;
-    --foreground: #eef1f6;
-    --card: #151920;
-    --card-foreground: #eef1f6;
-    --popover: #151920;
-    --popover-foreground: #eef1f6;
-    --primary: var(--site-accent-dark);
-    --primary-foreground: #0f1218;
-    --secondary: #1c212b;
-    --secondary-foreground: #eef1f6;
-    --muted: #1a1f28;
-    --muted-foreground: #a3adbd;
-    --accent: #1c212b;
-    --accent-foreground: #eef1f6;
+    --paper: #0f1218;
+    --ink: #eef1f6;
+    --ink-muted: #aab3c2;
+    --accent-text: var(--site-accent-dark);
+    --tint: color-mix(in oklab, var(--field) 20%, var(--paper));
     --destructive: #ff8f85;
-    --border: #2a313d;
-    --input: #3a4352;
-    --ring: var(--site-accent-dark);
-    --surface: #151920;
-    --line-strong: #eef1f6;
-    --shadow-slip: 0 1px 0 rgb(0 0 0 / 30%), 0 18px 40px -18px rgb(0 0 0 / 70%);
   }
+}
+
+/* What sits on a surface. Bands change these, and .on-paper restores them for an object
+   placed on a band, such as the ticket. */
+:root,
+.on-paper {
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --muted-foreground: var(--ink-muted);
+  --site-accent: var(--accent-text);
+  --rule: color-mix(in oklab, var(--ink) 14%, transparent);
+  --focus: var(--ink);
+  --btn-bg: var(--ink);
+  --btn-fg: var(--paper);
+  --btn-hover-bg: var(--field);
+  --btn-hover-fg: var(--on-field);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--tint);
+  --secondary-foreground: var(--ink);
+  --muted: var(--tint);
+  --accent: var(--tint);
+  --accent-foreground: var(--ink);
+  --border: var(--rule);
+  --input: color-mix(in oklab, var(--ink) 55%, var(--paper));
+  --ring: var(--ink);
+}
+
+.on-paper {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.band-tint {
+  background: var(--tint);
+}
+
+/* Text on the field is white, never a grey: the amber field leaves no room to dim it. */
+.band-field {
+  --foreground: var(--on-field);
+  --muted-foreground: var(--on-field);
+  --site-accent: var(--on-field);
+  --rule: color-mix(in oklab, var(--on-field) 40%, transparent);
+  --focus: var(--on-field);
+  --btn-bg: var(--on-field);
+  --btn-fg: var(--field);
+  --btn-hover-bg: #14171f;
+  --btn-hover-fg: #ffffff;
+  background: var(--field);
+  color: var(--on-field);
+}
+
+.band-ink {
+  --foreground: var(--paper);
+  --muted-foreground: color-mix(in oklab, var(--paper) 80%, var(--ink));
+  --site-accent: var(--paper);
+  --rule: color-mix(in oklab, var(--paper) 30%, transparent);
+  --focus: var(--paper);
+  --btn-bg: var(--paper);
+  --btn-fg: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* A slat: one row of a board. Pointing at it fills it with the site's colour. */
+.slat {
+  transition: background-color 120ms ease-out;
+}
+
+.zebra > :nth-child(even) {
+  background: var(--tint);
+}
+
+a.slat:hover,
+.slat:has(> a:hover),
+.slat:has(> a:focus-visible) {
+  --foreground: var(--on-field);
+  --muted-foreground: var(--on-field);
+  --focus: var(--on-field);
+  background: var(--slat-color, var(--field));
+  color: var(--on-field);
+}
+
+/* The ticket's tear line: two notches cut out of the paper, and a dashed line between. */
+.ticket {
+  --stub: 6.5rem;
+  -webkit-mask-image:
+    radial-gradient(circle 9px at 0 calc(100% - var(--stub)), transparent 97%, #000),
+    radial-gradient(circle 9px at 100% calc(100% - var(--stub)), transparent 97%, #000);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 9px at 0 calc(100% - var(--stub)), transparent 97%, #000),
+    radial-gradient(circle 9px at 100% calc(100% - var(--stub)), transparent 97%, #000);
+  mask-composite: intersect;
+}
+
+.board th,
+.board td {
+  padding: 0.875rem 1rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.board thead th {
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.board tbody tr:nth-child(even) {
+  background: var(--tint);
 }
 
 /* Comparison table: a real table on wide screens, one card per role on a phone, where a
@@ -238,12 +243,10 @@
     display: block;
   }
   .comparison-table tr {
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--line-strong);
+    padding: 1rem;
   }
-  .comparison-table th,
-  .comparison-table td {
-    border: 0;
+  .comparison-table tbody th,
+  .comparison-table tbody td {
     padding: 0.3rem 0;
   }
   .comparison-table td {

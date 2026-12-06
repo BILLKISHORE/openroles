@@ -1,6 +1,7 @@
 /**
- * The product's mechanic, shown as it is: the one-line request a company receives, next
- * to the details that never leave the browser. The values are a labelled example.
+ * The product's mechanic, drawn as a ticket: the body is the one-line request a company
+ * receives, and the stub below the tear line is what never leaves the browser. The values
+ * are a labelled example.
  */
 
 const SENT = [
@@ -12,36 +13,35 @@ const SENT = [
 
 const KEPT = ["Name", "Email", "Phone", "CV file"];
 
-export function RequestSlip() {
+interface RequestSlipProps {
+  className?: string;
+}
+
+export function RequestSlip({ className }: RequestSlipProps) {
   return (
-    <figure className="relative">
-      <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 rounded-xl border border-border bg-surface" />
-      <div className="relative rounded-xl border border-line-strong bg-card shadow-slip">
-        <figcaption className="flex items-center justify-between border-b border-border px-5 py-3 text-sm">
-          <span className="font-medium">What a company receives</span>
-          <span className="text-muted-foreground">Example</span>
-        </figcaption>
-        <p className="border-b border-border px-5 py-4 font-heading text-2xl leading-snug">
-          &ldquo;Remote React roles that sponsor visas, above $80k.&rdquo;
-        </p>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 px-5 py-4 text-sm">
-          {SENT.map((field) => (
-            <div key={field.label} className="contents">
-              <dt className="text-muted-foreground">{field.label}</dt>
-              <dd className="font-medium">{field.value}</dd>
-            </div>
+    <figure className={`ticket on-paper flex flex-col overflow-hidden rounded-xl ${className ?? ""}`}>
+      <figcaption className="flex items-baseline justify-between gap-4 px-6 pt-5 text-sm">
+        <span className="font-medium">What a company receives</span>
+        <span className="text-muted-foreground">Example</span>
+      </figcaption>
+      <p className="px-6 pt-4 font-heading text-4xl leading-[1.05]">
+        &ldquo;Remote React roles that sponsor visas, above $80k.&rdquo;
+      </p>
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-5 px-6 pt-7 pb-8">
+        {SENT.map((field) => (
+          <div key={field.label}>
+            <dt className="text-sm text-muted-foreground">{field.label}</dt>
+            <dd className="text-lg leading-snug font-medium">{field.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="band-ink flex h-[var(--stub)] flex-col justify-center border-t-2 border-dashed border-paper px-6">
+        <p className="text-sm font-medium">Stays in your browser</p>
+        <ul className="mt-1 flex flex-wrap gap-x-5 text-muted-foreground">
+          {KEPT.map((item) => (
+            <li key={item} className="line-through decoration-2">{item}</li>
           ))}
-        </dl>
-        <div className="rounded-b-xl border-t border-dashed border-input bg-surface px-5 py-4">
-          <p className="text-sm font-medium">Stays in your browser</p>
-          <ul className="mt-2 flex flex-wrap gap-2 text-sm text-muted-foreground">
-            {KEPT.map((item) => (
-              <li key={item} className="rounded-md border border-border bg-background px-2.5 py-1 line-through decoration-muted-foreground/60">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
+        </ul>
       </div>
     </figure>
   );

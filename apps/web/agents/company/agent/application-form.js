@@ -29,7 +29,7 @@ function summary(role, shared, requestId) {
   const rows = [
     ["Role", role.title],
     ["Team", role.team],
-    ["Location", role.remote ? `${role.location} (remote)` : role.location],
+    ["Location", role.remote && !/remote/i.test(role.location) ? `${role.location} (remote)` : role.location],
     ["Salary range", salary(role)],
     ["Visa sponsorship", role.visa_sponsorship ? "Offered for this role" : "Not offered for this role"],
   ];

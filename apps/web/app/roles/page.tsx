@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 import { RoleFiltersForm } from "@/components/roles/RoleFiltersForm";
 import { RoleList } from "@/components/roles/RoleList";
+import { Band } from "@/components/site/Band";
+import { PageHead } from "@/components/site/PageHead";
 import { PageShell } from "@/components/site/PageShell";
 import { fetchRoles } from "@/lib/careers/api";
 import { requireSiteKind } from "@/lib/require-site";
@@ -21,25 +23,24 @@ export default async function RolesPage({ searchParams }: RolesPageProps) {
 
   return (
     <PageShell site={site}>
-      <section aria-labelledby="roles-heading" className="py-12 sm:py-16">
-        <h1 id="roles-heading" className="text-5xl sm:text-6xl">Open roles</h1>
-        <p className="mt-3 text-lg text-muted-foreground">Every role lists its pay range, where you can work and whether we sponsor a visa.</p>
-        <div className="mt-8">
-          <RoleFiltersForm filters={filters} />
-        </div>
-        <p role="status" className="mt-8 mb-3 text-sm text-muted-foreground">
+      <PageHead id="roles-heading" title="Open roles">
+        Every role lists its pay range, where you can work and whether we sponsor a visa.
+      </PageHead>
+      <Band className="pt-10 sm:pt-12">
+        <RoleFiltersForm filters={filters} />
+        <p role="status" className="mt-10 mb-4 font-medium">
           {roles.length} {roles.length === 1 ? "role" : "roles"}
           {isFiltered ? " match your filters" : " open"}
         </p>
         {roles.length > 0 ? (
           <RoleList roles={roles} />
         ) : (
-          <div className="border-t border-line-strong py-10">
-            <h2 className="text-2xl">No roles match those filters</h2>
+          <div className="bg-tint px-5 py-10">
+            <h2 className="text-3xl">No roles match those filters</h2>
             <p className="mt-2 text-muted-foreground">Try a lower pay floor, another skill, or clear the filters to see every role.</p>
           </div>
         )}
-      </section>
+      </Band>
     </PageShell>
   );
 }

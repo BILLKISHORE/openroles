@@ -14,10 +14,10 @@ Scout asks each company's agents directly. Before it contacts a company, a card 
 
 Four live sites, four origins:
 
-- OpenRoles Scout: https://openroles-scout.40-160-36-148.sslip.io
-- Northwind Labs Careers: https://openroles-northwind.40-160-36-148.sslip.io
-- Kestrel Health Careers: https://openroles-kestrel.40-160-36-148.sslip.io
-- Brightline Fintech Careers: https://openroles-brightline.40-160-36-148.sslip.io
+- OpenRoles Scout: https://openroles-scout.51-79-254-198.sslip.io
+- Northwind Labs Careers: https://openroles-northwind.51-79-254-198.sslip.io
+- Kestrel Health Careers: https://openroles-kestrel.51-79-254-198.sslip.io
+- Brightline Fintech Careers: https://openroles-brightline.51-79-254-198.sslip.io
 
 The three companies are fictional demos.
 

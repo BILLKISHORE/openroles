@@ -6,11 +6,11 @@ Everything runs on one VPS behind Dokploy's Traefik, which issues the HTTPS cert
 
 | Dokploy app | Image | Domain | Key env |
 |---|---|---|---|
-| `openroles-api` | `apps/api/Dockerfile` | `openroles-api.40-160-36-148.sslip.io` | secrets, see below |
-| `openroles-scout` | `apps/web/Dockerfile` | `openroles-scout.40-160-36-148.sslip.io` | `SITE_ID=scout` |
-| `openroles-northwind` | `apps/web/Dockerfile` | `openroles-northwind.40-160-36-148.sslip.io` | `SITE_ID=northwind` |
-| `openroles-kestrel` | `apps/web/Dockerfile` | `openroles-kestrel.40-160-36-148.sslip.io` | `SITE_ID=kestrel` |
-| `openroles-brightline` | `apps/web/Dockerfile` | `openroles-brightline.40-160-36-148.sslip.io` | `SITE_ID=brightline` |
+| `openroles-api` | `apps/api/Dockerfile` | `openroles-api.51-79-254-198.sslip.io` | secrets, see below |
+| `openroles-scout` | `apps/web/Dockerfile` | `openroles-scout.51-79-254-198.sslip.io` | `SITE_ID=scout` |
+| `openroles-northwind` | `apps/web/Dockerfile` | `openroles-northwind.51-79-254-198.sslip.io` | `SITE_ID=northwind` |
+| `openroles-kestrel` | `apps/web/Dockerfile` | `openroles-kestrel.51-79-254-198.sslip.io` | `SITE_ID=kestrel` |
+| `openroles-brightline` | `apps/web/Dockerfile` | `openroles-brightline.51-79-254-198.sslip.io` | `SITE_ID=brightline` |
 | `openroles-db` | Dokploy Postgres 16 service | none, internal only | generated password |
 
 The four sites are the same image. Build it once and reuse it, or let each app build it from the same repo: the result is identical because the origins are build arguments.
@@ -31,10 +31,10 @@ The four sites are the same image. Build it once and reuse it, or let each app b
 
 ```bash
 DATABASE_URL=postgresql+asyncpg://openroles:<password>@<internal host>:5432/openroles
-ORIGIN_SCOUT=https://openroles-scout.40-160-36-148.sslip.io
-ORIGIN_NORTHWIND=https://openroles-northwind.40-160-36-148.sslip.io
-ORIGIN_KESTREL=https://openroles-kestrel.40-160-36-148.sslip.io
-ORIGIN_BRIGHTLINE=https://openroles-brightline.40-160-36-148.sslip.io
+ORIGIN_SCOUT=https://openroles-scout.51-79-254-198.sslip.io
+ORIGIN_NORTHWIND=https://openroles-northwind.51-79-254-198.sslip.io
+ORIGIN_KESTREL=https://openroles-kestrel.51-79-254-198.sslip.io
+ORIGIN_BRIGHTLINE=https://openroles-brightline.51-79-254-198.sslip.io
 SEED_ON_START=true
 ANTHROPIC_API_KEY=<your key, as a secret>
 ANTHROPIC_MODEL=claude-opus-5-5
@@ -47,9 +47,9 @@ TRUSTED_PROXY_HOPS=1
 PUBLISHED_MODEL_NAMES=alibaba/qwen3.8-flash
 ```
 
-4. Domain: `openroles-api.40-160-36-148.sslip.io`, container port `8000`, HTTPS on, certificate provider Let's Encrypt.
+4. Domain: `openroles-api.51-79-254-198.sslip.io`, container port `8000`, HTTPS on, certificate provider Let's Encrypt.
 5. Deploy. The container runs the Alembic migration, seeds the three fictional companies, then serves.
-6. Check: `curl https://openroles-api.40-160-36-148.sslip.io/health` returns `{"success":true,...}`.
+6. Check: `curl https://openroles-api.51-79-254-198.sslip.io/health` returns `{"success":true,...}`.
 
 Notes:
 - `TRUSTED_PROXY_HOPS=1` makes the rate limit use the visitor's address from Traefik. Leave it at `0` only when nothing sits in front of the API.
@@ -65,15 +65,15 @@ Repeat for `scout`, `northwind`, `kestrel` and `brightline`.
 3. Build arguments (the same five for every site):
 
 ```bash
-ORIGIN_SCOUT=https://openroles-scout.40-160-36-148.sslip.io
-ORIGIN_NORTHWIND=https://openroles-northwind.40-160-36-148.sslip.io
-ORIGIN_KESTREL=https://openroles-kestrel.40-160-36-148.sslip.io
-ORIGIN_BRIGHTLINE=https://openroles-brightline.40-160-36-148.sslip.io
-API_ORIGIN=https://openroles-api.40-160-36-148.sslip.io
+ORIGIN_SCOUT=https://openroles-scout.51-79-254-198.sslip.io
+ORIGIN_NORTHWIND=https://openroles-northwind.51-79-254-198.sslip.io
+ORIGIN_KESTREL=https://openroles-kestrel.51-79-254-198.sslip.io
+ORIGIN_BRIGHTLINE=https://openroles-brightline.51-79-254-198.sslip.io
+API_ORIGIN=https://openroles-api.51-79-254-198.sslip.io
 ```
 
 4. Environment: `SITE_ID=<site>`. The five origins above are already in the image; set them again here only if you change a domain without rebuilding.
-5. Domain: `openroles-<site>.40-160-36-148.sslip.io`, container port `3000`, HTTPS on, Let's Encrypt.
+5. Domain: `openroles-<site>.51-79-254-198.sslip.io`, container port `3000`, HTTPS on, Let's Encrypt.
 6. Deploy.
 
 If a certificate fails to issue, wait and retry: sslip.io names share Let's Encrypt's limits with every other sslip.io user.
@@ -83,11 +83,11 @@ If a certificate fails to issue, wait and retry: sslip.io names share Let's Encr
 Run these from your laptop, in the repo:
 
 ```bash
-export ORIGIN_SCOUT=https://openroles-scout.40-160-36-148.sslip.io
-export ORIGIN_NORTHWIND=https://openroles-northwind.40-160-36-148.sslip.io
-export ORIGIN_KESTREL=https://openroles-kestrel.40-160-36-148.sslip.io
-export ORIGIN_BRIGHTLINE=https://openroles-brightline.40-160-36-148.sslip.io
-export API_ORIGIN=https://openroles-api.40-160-36-148.sslip.io
+export ORIGIN_SCOUT=https://openroles-scout.51-79-254-198.sslip.io
+export ORIGIN_NORTHWIND=https://openroles-northwind.51-79-254-198.sslip.io
+export ORIGIN_KESTREL=https://openroles-kestrel.51-79-254-198.sslip.io
+export ORIGIN_BRIGHTLINE=https://openroles-brightline.51-79-254-198.sslip.io
+export API_ORIGIN=https://openroles-api.51-79-254-198.sslip.io
 node scripts/check-all.mjs
 ```
 
@@ -99,7 +99,7 @@ Then, in a browser:
 3. On Scout, open `/ask`, expand "AI model settings" and confirm the first line says the site pays and no key is needed. Ask "Remote React roles that sponsor visas, above $80k" and allow the three cards.
 4. With the real model, time that turn. The runtime gives a visitor message 90 seconds. If the third company is skipped, set `ANTHROPIC_MODEL` to a faster model on `openroles-api` and redeploy only the API.
 
-Once: `cd apps/api && PROXY_URL=https://openroles-api.40-160-36-148.sslip.io/v1 PROXY_ORIGIN=https://openroles-scout.40-160-36-148.sslip.io uv run python scripts/live_proxy_check.py` sends a two-turn tool conversation through the proxy and prints PASS or FAIL per step.
+Once: `cd apps/api && PROXY_URL=https://openroles-api.51-79-254-198.sslip.io/v1 PROXY_ORIGIN=https://openroles-scout.51-79-254-198.sslip.io uv run python scripts/live_proxy_check.py` sends a two-turn tool conversation through the proxy and prints PASS or FAIL per step.
 
 ## 5. Firewall and upkeep
 

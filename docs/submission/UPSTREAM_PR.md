@@ -21,7 +21,7 @@ All four use the skill's runtime unchanged and pass `build_network.mjs --check` 
 
 | Site | URL | Network URL | What it does |
 |---|---|---|---|
-| OpenRoles Scout | https://openroles-scout.40-160-36-148.sslip.io | https://openroles-scout.40-160-36-148.sslip.io/openroles_scout | Asks several companies' careers agents at once, compares roles by pay, remote work, visa sponsorship and fit, and starts an application in the company's own window. |
-| Northwind Labs Careers (demo) | https://openroles-northwind.40-160-36-148.sslip.io | https://openroles-northwind.40-160-36-148.sslip.io/northwind_careers | Careers network of a fictional company: role search, fit check and applications. |
-| Kestrel Health Careers (demo) | https://openroles-kestrel.40-160-36-148.sslip.io | https://openroles-kestrel.40-160-36-148.sslip.io/kestrel_careers | Careers network of a fictional company: role search, fit check and applications. |
-| Brightline Fintech Careers (demo) | https://openroles-brightline.40-160-36-148.sslip.io | https://openroles-brightline.40-160-36-148.sslip.io/brightline_careers | Careers network of a fictional company: role search, fit check and applications. |
+| OpenRoles Scout | https://openroles-scout.51-79-254-198.sslip.io | https://openroles-scout.51-79-254-198.sslip.io/openroles_scout | Asks several companies' careers agents at once, compares roles by pay, remote work, visa sponsorship and fit, and starts an application in the company's own window. |
+| Northwind Labs Careers (demo) | https://openroles-northwind.51-79-254-198.sslip.io | https://openroles-northwind.51-79-254-198.sslip.io/northwind_careers | Careers network of a fictional company: role search, fit check and applications. |
+| Kestrel Health Careers (demo) | https://openroles-kestrel.51-79-254-198.sslip.io | https://openroles-kestrel.51-79-254-198.sslip.io/kestrel_careers | Careers network of a fictional company: role search, fit check and applications. |
+| Brightline Fintech Careers (demo) | https://openroles-brightline.51-79-254-198.sslip.io | https://openroles-brightline.51-79-254-198.sslip.io/brightline_careers | Careers network of a fictional company: role search, fit check and applications. |

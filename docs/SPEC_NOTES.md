@@ -33,7 +33,7 @@ Upstream wins in every row. Rows marked DECISION need your answer (section 11).
 
 The build writes its outputs next to the manifest and takes `--runtime <dir>` `[read]`. So `build-agents.mjs` renders each site's templates into `public/sites/<id>/`, then runs upstream `build_network.mjs <id>/<network>.hocon --manifest <id>/agent-manifest.json --runtime public/runtime`.
 
-Network URL = folder holding `agent-manifest.json` + network name, for example `https://openroles-kestrel.40-160-36-148.sslip.io/kestrel_careers`. A caller refuses any name that is not an exact match.
+Network URL = folder holding `agent-manifest.json` + network name, for example `https://openroles-kestrel.51-79-254-198.sslip.io/kestrel_careers`. A caller refuses any name that is not an exact match.
 
 ## 3. Manifest fields the runtime reads
 

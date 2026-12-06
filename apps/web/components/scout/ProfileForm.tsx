@@ -112,11 +112,13 @@ function ProfileEditor({ initialShareable, initialPrivate, onSave }: EditorProps
   }
 
   return (
-    <div className="grid gap-10">
-      <CvImport onGuess={applyGuess} />
-      <form onSubmit={handleSubmit} noValidate className="grid gap-10">
-        <fieldset className="grid gap-5 border-t border-line-strong pt-6">
-          <legend className="float-left mb-2 w-full font-heading text-3xl">Shared with companies you allow</legend>
+    <div className="grid gap-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
+      <div className="lg:order-2 lg:self-start">
+        <CvImport onGuess={applyGuess} />
+      </div>
+      <form onSubmit={handleSubmit} noValidate className="grid gap-14">
+        <fieldset className="grid gap-5">
+          <legend className="float-left mb-2 w-full font-heading text-4xl leading-none">Shared with companies you allow</legend>
           <p className="clear-both text-sm text-muted-foreground">
             Scout puts only these fields into a request, and only after you allow that company on a card.
           </p>
@@ -137,7 +139,7 @@ function ProfileEditor({ initialShareable, initialPrivate, onSave }: EditorProps
             </div>
             <div className="grid gap-1.5">
               <Label htmlFor="remote_preference">Remote preference</Label>
-              <select id="remote_preference" value={draft.remote_preference} onChange={(event) => update("remote_preference", event.target.value)} className="h-9 rounded-md border border-input bg-background px-3 text-sm">
+              <select id="remote_preference" value={draft.remote_preference} onChange={(event) => update("remote_preference", event.target.value)} className="h-12 rounded-none border-0 border-b-2 border-foreground bg-muted px-3 text-base focus-visible:bg-background">
                 {REMOTE_PREFERENCES.map((option) => (
                   <option key={option} value={option}>{REMOTE_LABELS[option]}</option>
                 ))}
@@ -149,18 +151,18 @@ function ProfileEditor({ initialShareable, initialPrivate, onSave }: EditorProps
             </div>
           </div>
           <label className="flex items-center gap-3 text-sm font-medium">
-            <input type="checkbox" checked={draft.needs_visa} onChange={(event) => update("needs_visa", event.target.checked)} className="size-4 accent-[var(--site-accent)]" />
+            <input type="checkbox" checked={draft.needs_visa} onChange={(event) => update("needs_visa", event.target.checked)} className="size-5 accent-[var(--foreground)]" />
             I need visa sponsorship
           </label>
         </fieldset>
 
-        <fieldset className="grid gap-5 border-t border-line-strong pt-6">
-          <legend className="float-left mb-2 w-full font-heading text-3xl">Private: never sent by Scout</legend>
+        <fieldset className="grid gap-5">
+          <legend className="float-left mb-2 w-full font-heading text-4xl leading-none">Private: never sent by Scout</legend>
           <p className="clear-both text-sm text-muted-foreground">
             These stay in this browser as a note for you. No agent, company or AI model can read them. When you
             apply, you type your details into the company&apos;s own form.
           </p>
-          <div className="grid gap-5 sm:grid-cols-3">
+          <div className="grid items-start gap-5 sm:grid-cols-3">
             <div className="grid gap-1.5">
               <Label htmlFor="name">Name</Label>
               <Input id="name" value={draft.name} onChange={(event) => update("name", event.target.value)} autoComplete="name" maxLength={120} />
@@ -177,9 +179,9 @@ function ProfileEditor({ initialShareable, initialPrivate, onSave }: EditorProps
           </div>
         </fieldset>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-4">
           <Button type="submit" size="lg">Save profile</Button>
-          <Button type="button" size="lg" variant="outline" onClick={handleDelete}>Delete my data</Button>
+          <Button type="button" size="lg" variant="link" onClick={handleDelete}>Delete my data</Button>
           <p role="status" className="text-sm font-medium">{notice}</p>
         </div>
       </form>

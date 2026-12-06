@@ -58,13 +58,13 @@ export function CvImport({ onGuess }: CvImportProps) {
   }
 
   return (
-    <section aria-labelledby={`${inputId}-heading`} className="rounded-lg border border-dashed border-foreground/40 p-5">
-      <h2 id={`${inputId}-heading`} className="text-xl font-semibold tracking-tight">Fill from your CV</h2>
+    <section aria-labelledby={`${inputId}-heading`} className="bg-tint p-6">
+      <h2 id={`${inputId}-heading`} className="font-sans text-xl font-semibold tracking-normal">Fill from your CV</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Your PDF is read in this browser. The file and its text are never uploaded, stored or sent to an
         AI model. Check every field afterwards: the reader guesses.
       </p>
-      <label htmlFor={inputId} className="mt-4 inline-flex h-11 cursor-pointer items-center rounded-md border border-foreground px-4 text-sm font-medium hover:bg-muted focus-within:outline-3 focus-within:outline-site-accent">
+      <label htmlFor={inputId} className="mt-4 inline-flex h-12 cursor-pointer items-center rounded-md border border-foreground px-5 font-medium transition-colors duration-100 hover:bg-foreground hover:text-background focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-foreground">
         Choose a PDF
         <input id={inputId} type="file" accept="application/pdf" className="sr-only" onChange={(event) => void handleFile(event.target.files?.[0])} />
       </label>

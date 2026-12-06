@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 
 import { AssistantSection } from "@/components/assistant/AssistantSection";
 import { RoleList } from "@/components/roles/RoleList";
+import { Band } from "@/components/site/Band";
+import { FactStrip } from "@/components/site/FactStrip";
 import { Button } from "@/components/ui/button";
 import { fetchCompany, fetchRoles } from "@/lib/careers/api";
 import type { SiteConfig } from "@/lib/site";
@@ -26,45 +28,40 @@ export async function CompanyHome({ site }: CompanyHomeProps) {
 
   return (
     <>
-      <section aria-labelledby="hero-heading" className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-end">
-        <div>
-          <h1 id="hero-heading" className="text-5xl leading-[1.02] text-balance sm:text-7xl">
+      <Band tone="field" className="pt-8 sm:pt-12">
+        <section aria-labelledby="hero-heading">
+          <h1 id="hero-heading" className="max-w-5xl text-5xl leading-[0.98] text-balance sm:text-7xl xl:text-[5.25rem]">
             {company.tagline}
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted-foreground">{company.remote_policy}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <p className="mt-7 max-w-xl text-lg">{company.remote_policy}</p>
+          <p className="mt-9 mb-14 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Button asChild size="lg">
               <Link href="/roles">See all {company.open_role_count} roles</Link>
             </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link href="/#assistant">Ask our careers agent</Link>
-            </Button>
+            <Link href="/#assistant" className="font-medium underline decoration-2 underline-offset-4">or ask our careers agent</Link>
+          </p>
+          <FactStrip facts={facts} label="This company at a glance" />
+        </section>
+      </Band>
+
+      <Band>
+        <section aria-labelledby="roles-heading">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+            <h2 id="roles-heading" className="text-4xl leading-none sm:text-5xl">Newest roles</h2>
+            <Link href="/roles" className="font-medium underline decoration-site-accent decoration-2 underline-offset-4">
+              All roles and filters
+            </Link>
           </div>
-        </div>
-        <dl className="grid grid-cols-3 border-t border-line-strong lg:grid-cols-1">
-          {facts.map((fact) => (
-            <div key={fact.label} className="border-b border-border py-4 lg:flex lg:items-baseline lg:justify-between">
-              <dt className="text-sm text-muted-foreground">{fact.label}</dt>
-              <dd className="font-heading text-3xl sm:text-3xl">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+          <RoleList roles={roles.slice(0, FEATURED_ROLES)} />
+        </section>
+      </Band>
 
-      <section aria-labelledby="roles-heading" className="pb-16">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-          <h2 id="roles-heading" className="text-3xl sm:text-4xl">Newest roles</h2>
-          <Link href="/roles" className="text-sm font-medium underline decoration-site-accent decoration-2 underline-offset-4">
-            All roles and filters
-          </Link>
-        </div>
-        <RoleList roles={roles.slice(0, FEATURED_ROLES)} />
-      </section>
-
-      <AssistantSection
-        heading={`Ask the ${site.shortName} careers agent`}
-        intro="Ask about pay ranges, remote work, visa sponsorship or how well a role fits your skills. It reads the same role data as this page and can start an application for you."
-      />
+      <Band tone="tint">
+        <AssistantSection
+          heading={`Ask the ${site.shortName} careers agent`}
+          intro="Ask about pay ranges, remote work, visa sponsorship or how well a role fits your skills. It reads the same role data as this page and can start an application for you."
+        />
+      </Band>
     </>
   );
 }

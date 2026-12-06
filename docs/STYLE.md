@@ -41,7 +41,9 @@ None of them is a website.
 | field | the site accent, full strength | the header and the title band of every page |
 | tint | field mixed 10% into paper | the assistant band, the companies band, alternate slats |
 | rule | ink at 14% | table cell lines only |
-| radius, control | 4px | buttons, inputs, status labels |
+| radius, control | 4px | buttons and status labels |
+| form field | tint fill on a 2px ink line, no box, no radius | inputs and selects |
+| second action | underlined text, never a second button | "Clear", "Remove", "Run", "Delete my data" |
 | radius, paper | 10px | the ticket and the chat panel |
 | radius, band | 0 | every band and slat |
 | shadow | none | |

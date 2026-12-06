@@ -18,8 +18,8 @@ export function ShortlistView() {
   }
   if (items.length === 0) {
     return (
-      <div className="border-t border-line-strong py-10">
-        <h2 className="text-2xl">Your shortlist is empty</h2>
+      <div className="max-w-2xl bg-tint px-5 py-10">
+        <h2 className="text-3xl">Your shortlist is empty</h2>
         <p className="mt-2 text-muted-foreground">
           Ask Scout to &quot;save the best match to my shortlist&quot; after a search.
         </p>
@@ -28,17 +28,17 @@ export function ShortlistView() {
     );
   }
   return (
-    <ul className="border-t border-line-strong">
+    <ul className="zebra">
       {items.map((item) => (
-        <li key={keyOf(item)} className="flex flex-wrap items-start justify-between gap-4 border-b border-border py-5">
+        <li key={keyOf(item)} className="flex flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-5">
           <div>
             <p className="text-base font-medium text-site-accent">{item.company_name}</p>
-            <h2 className="mt-1 text-2xl">{item.role_title}</h2>
+            <h2 className="mt-1 text-3xl leading-tight">{item.role_title}</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               {[item.salary_range, item.fit_score === undefined ? null : `Fit ${item.fit_score}`, item.note].filter(Boolean).join(", ")}
             </p>
           </div>
-          <Button variant="outline" onClick={() => save(items.filter((other) => keyOf(other) !== keyOf(item)))} aria-label={`Remove ${item.role_title} at ${item.company_name}`}>
+          <Button variant="link" onClick={() => save(items.filter((other) => keyOf(other) !== keyOf(item)))} aria-label={`Remove ${item.role_title} at ${item.company_name}`}>
             Remove
           </Button>
         </li>

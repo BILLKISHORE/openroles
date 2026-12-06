@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { Band } from "@/components/site/Band";
+import { FactStrip } from "@/components/site/FactStrip";
 import { PageShell } from "@/components/site/PageShell";
 import { Button } from "@/components/ui/button";
 import { fetchRole } from "@/lib/careers/api";
@@ -25,10 +27,13 @@ function SkillList({ title, skills }: { title: string; skills: readonly string[]
   }
   return (
     <section>
-      <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
-      <ul className="mt-3 flex flex-wrap gap-2">
+      <h2 className="font-sans text-xl font-semibold tracking-normal">{title}</h2>
+      <ul className="mt-3 grid gap-x-8 gap-y-1.5 text-lg sm:grid-cols-2">
         {skills.map((skill) => (
-          <li key={skill} className="rounded-md border border-border bg-muted px-3 py-1 text-sm">{skill}</li>
+          <li key={skill} className="flex items-baseline gap-3">
+            <span aria-hidden="true" className="size-2 shrink-0 -translate-y-0.5 bg-site-accent" />
+            {skill}
+          </li>
         ))}
       </ul>
     </section>
@@ -42,8 +47,8 @@ export default async function RolePage({ params }: RolePageProps) {
     notFound();
   }
   const facts = [
-    { label: "Pay range", value: `${formatSalaryRange(role)} a year` },
-    { label: "Location", value: role.remote ? `${role.location} (remote)` : role.location },
+    { label: "Pay range, a year", value: formatSalaryRange(role) },
+    { label: "Location", value: role.remote && !/remote/i.test(role.location) ? `${role.location} (remote)` : role.location },
     { label: "Visa sponsorship", value: role.visa_sponsorship ? "Offered for this role" : "Not offered for this role" },
     { label: "Level", value: seniorityLabel(role.seniority) },
     { label: "Posted", value: formatPostedDate(role.posted_at) },
@@ -51,36 +56,33 @@ export default async function RolePage({ params }: RolePageProps) {
 
   return (
     <PageShell site={site}>
-      <article className="grid gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
-        <div className="grid gap-8">
-          <header>
-            <Link href="/roles" className="text-sm font-medium underline decoration-site-accent decoration-2 underline-offset-4">
+      <article>
+        <div className="band-field">
+          <header className="wrap pt-8 pb-12 sm:pt-10 sm:pb-16">
+            <Link href="/roles" className="text-sm font-medium underline decoration-2 underline-offset-4">
               All open roles
             </Link>
-            <p className="mt-6 text-base font-medium text-site-accent">{role.team}</p>
-            <h1 className="mt-2 text-4xl text-balance sm:text-6xl">{role.title}</h1>
+            <p className="mt-8 text-lg font-medium">{role.team}</p>
+            <h1 className="mt-2 mb-12 max-w-4xl text-5xl leading-none text-balance sm:text-7xl">{role.title}</h1>
+            <FactStrip facts={facts} label="Role facts" />
           </header>
-          <p className="max-w-2xl text-lg leading-relaxed">{role.description}</p>
-          <SkillList title="What you need" skills={role.skills} />
-          <SkillList title="Nice to have" skills={role.nice_to_have} />
         </div>
-        <aside aria-label="Role facts" className="self-start lg:sticky lg:top-6">
-          <dl className="border-t border-line-strong">
-            {facts.map((fact) => (
-              <div key={fact.label} className="flex items-baseline justify-between gap-4 border-b border-border py-3">
-                <dt className="text-sm text-muted-foreground">{fact.label}</dt>
-                <dd className="text-right font-medium">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <Button asChild size="lg" className="mt-6 w-full">
-            <Link href="/#assistant">Ask our agent about this role</Link>
-          </Button>
-          <p className="mt-3 text-sm text-muted-foreground">
-            The agent can check how well you fit and start your application. The role slug is{" "}
-            <code className="font-mono">{role.slug}</code>.
-          </p>
-        </aside>
+        <Band className="grid gap-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
+          <div className="grid gap-10">
+            <p className="max-w-2xl text-xl leading-relaxed">{role.description}</p>
+            <SkillList title="What you need" skills={role.skills} />
+            <SkillList title="Nice to have" skills={role.nice_to_have} />
+          </div>
+          <aside aria-label="Next step" className="self-start bg-tint p-6 lg:sticky lg:top-6">
+            <Button asChild size="lg" className="w-full">
+              <Link href="/#assistant">Ask our agent about this role</Link>
+            </Button>
+            <p className="mt-4 text-sm text-muted-foreground">
+              The agent can check how well you fit and start your application. The role slug is{" "}
+              <code className="font-sans font-medium text-foreground">{role.slug}</code>.
+            </p>
+          </aside>
+        </Band>
       </article>
     </PageShell>
   );

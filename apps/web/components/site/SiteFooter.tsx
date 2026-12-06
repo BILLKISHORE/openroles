@@ -6,8 +6,8 @@ interface SiteFooterProps {
 
 export function SiteFooter({ site }: SiteFooterProps) {
   return (
-    <footer className="mt-auto border-t border-border">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-6 text-sm text-muted-foreground sm:px-6">
+    <footer className="mt-auto">
+      <div className="wrap flex flex-wrap items-center justify-between gap-2 py-8 text-sm text-muted-foreground">
         <span>{site.name}</span>
         {site.kind === "company" ? (
           <strong data-testid="demo-label" className="font-medium text-foreground">

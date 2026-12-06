@@ -60,8 +60,13 @@ Live at `/conformance` on Scout. Each row is also asserted in `tests/e2e/conform
 - Observable execution: the runtime's Developer view, and the trace under each `/conformance` check.
 - Limits configurable by network (`max_steps: 10`).
 
+## Verified on the deployed sites (2026-12-06)
+
+- `node scripts/check-all.mjs` with the production origins: every check passed.
+- `/conformance` on deployed Scout: 7 of 7.
+- One real three-company search on deployed Scout with the real model: 28 seconds, three consent cards, four rows.
+
 ## Not yet verified
 
 - The official validation script. Upstream has not published it as of commit `973af21`.
-- The deployed URLs. `node scripts/check-all.mjs` with the production origins is the acceptance step in `docs/DEPLOY.md`.
-- A real-model run of the full three-company turn inside the 90-second limit.
+- The apply window on the deployed sites. It is covered by the browser tests locally.

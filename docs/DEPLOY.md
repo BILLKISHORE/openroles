@@ -2,6 +2,23 @@
 
 Everything runs on one VPS behind Dokploy's Traefik, which issues the HTTPS certificates. There is no Vercel, Render, Fly or Neon.
 
+## Current deployment (2026-12-06)
+
+Live on the Dokploy server at `51.79.254.198`, project `openroles`, built from https://github.com/BILLKISHORE/openroles (branch `main`, plain git URL, no auto-deploy).
+
+| Service | URL |
+|---|---|
+| Scout | https://openroles-scout.51-79-254-198.sslip.io |
+| Northwind Labs | https://openroles-northwind.51-79-254-198.sslip.io |
+| Kestrel Health | https://openroles-kestrel.51-79-254-198.sslip.io |
+| Brightline Fintech | https://openroles-brightline.51-79-254-198.sslip.io |
+| API | https://openroles-api.51-79-254-198.sslip.io/health |
+| Postgres 16 | internal only, no public port |
+
+The frontend is one image deployed as four apps, because the spec needs four origins and each container serves one site. `DAILY_TOKEN_BUDGET` is 1,000,000 tokens, about 18 three-company searches a day.
+
+Verified after deploy: `node scripts/check-all.mjs` with these origins, all seven checks on `/conformance`, and one real three-company search (28 seconds). To redeploy after a push, select Deploy on the app in Dokploy, or call `application.deploy` with its id.
+
 ## What gets deployed
 
 | Dokploy app | Image | Domain | Key env |

@@ -96,5 +96,6 @@ Our own:
 
 - The careers API's origin check on applications is not authentication. A script can forge the header. The data is fictional.
 - The proxy's rate limit is per process and in memory. The token budget is checked before a call, so concurrent calls can overshoot it slightly.
-- The proxy has not yet been run against the real Anthropic API from this repo. `apps/api/scripts/live_proxy_check.py` does that once a key is set.
+- The proxy was checked against the real Anthropic API on 2026-12-06 with `apps/api/scripts/live_proxy_check.py`: a replayed tool turn without thinking blocks is accepted. A real three-company search took 39 seconds locally and 28 seconds deployed.
+- The chat's settings panel names the BYOK model (`alibaba/qwen3.8-flash`) even while the site's paid router answers with Claude. The runtime prints the published model name and the proxy ignores it.
 - The upstream skill's Node test template (DOM stand-ins) is not adapted. The same behaviours are covered by Playwright against the real pages.

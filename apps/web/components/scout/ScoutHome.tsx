@@ -1,13 +1,16 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 
+import { Band } from "@/components/site/Band";
 import { Button } from "@/components/ui/button";
+import type { CompanyLink } from "@/lib/companies";
 import type { SiteConfig } from "@/lib/site";
 
 import { RequestSlip } from "./RequestSlip";
 
 interface ScoutHomeProps {
   site: SiteConfig;
-  companies: readonly { name: string; origin: string }[];
+  companies: readonly CompanyLink[];
 }
 
 const STEPS = [
@@ -22,66 +25,84 @@ const PROMISES = [
   { never: "A company", detail: "sees only your skills, years, location and visa need, and only after you allow it." },
 ];
 
+/** The label column and the content column every band below the hero shares. */
+const SPLIT = "grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]";
+
 export function ScoutHome({ site, companies }: ScoutHomeProps) {
   return (
     <>
-      <section aria-labelledby="hero-heading" className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center">
-        <div>
-          <h1 id="hero-heading" className="text-5xl leading-[1.02] text-balance sm:text-7xl">
-            {site.tagline}
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-            Every company publishes its own careers agents on its own website. Scout runs them in your
-            browser, with your consent, and lines the answers up.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg"><Link href="/profile">Start with your profile</Link></Button>
-            <Button asChild size="lg" variant="outline"><Link href="/ask">Ask Scout</Link></Button>
+      <Band tone="field" className="pt-8 sm:pt-12">
+        <section aria-labelledby="hero-heading" className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div className="lg:pb-6">
+            <h1 id="hero-heading" className="text-5xl leading-[0.98] text-balance sm:text-7xl">
+              {site.tagline}
+            </h1>
+            <p className="mt-7 max-w-xl text-lg">
+              Every company publishes its own careers agents on its own website. Scout runs them in your
+              browser, with your consent, and lines the answers up.
+            </p>
+            <p className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Button asChild size="lg"><Link href="/profile">Start with your profile</Link></Button>
+              <Link href="/ask" className="font-medium underline decoration-2 underline-offset-4">or ask Scout a question</Link>
+            </p>
           </div>
-        </div>
-        <RequestSlip />
-      </section>
+          {/* On wide screens the stub hangs below the field, over the edge of the next band. */}
+          <RequestSlip className="lg:mb-[calc(-5rem-var(--stub))] lg:self-end" />
+        </section>
+      </Band>
 
-      <section aria-labelledby="steps-heading" className="border-t border-line-strong py-12">
-        <h2 id="steps-heading" className="text-3xl sm:text-4xl">How a search works</h2>
-        <ol className="mt-8 grid gap-8 md:grid-cols-3">
-          {STEPS.map((step) => (
-            <li key={step.title}>
-              <h3 className="font-sans text-lg font-semibold tracking-normal">{step.title}</h3>
-              <p className="mt-2 text-muted-foreground">{step.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Band className="lg:pt-40">
+        <section aria-labelledby="steps-heading" className={SPLIT}>
+          <h2 id="steps-heading" className="text-4xl leading-none sm:text-5xl">How a search works</h2>
+          <ol className="grid max-w-2xl gap-9">
+            {STEPS.map((step) => (
+              <li key={step.title}>
+                <h3 className="font-sans text-xl font-semibold tracking-normal">{step.title}</h3>
+                <p className="mt-1.5 text-lg text-muted-foreground">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </Band>
 
-      <section aria-labelledby="companies-heading" className="border-t border-line-strong py-12">
-        <h2 id="companies-heading" className="text-3xl sm:text-4xl">Companies Scout can ask today</h2>
-        <ul className="mt-6 grid gap-x-8 md:grid-cols-3">
-          {companies.map((company) => (
-            <li key={company.origin} className="border-t border-border py-4">
-              <a href={company.origin} className="font-heading text-2xl underline-offset-4 decoration-site-accent decoration-2 hover:underline">
-                {company.name}
-              </a>
-              <span className="mt-1 block text-sm text-muted-foreground">Demo company: fictional data</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Band tone="tint">
+        <section aria-labelledby="companies-heading" className={SPLIT}>
+          <h2 id="companies-heading" className="text-4xl leading-none sm:text-5xl">Companies Scout can ask today</h2>
+          <ul className="grid gap-1">
+            {companies.map((company) => (
+              <li key={company.origin} className="slat bg-paper" style={{ "--slat-color": company.color } as CSSProperties}>
+                <a
+                  href={company.origin}
+                  className="grid gap-x-6 gap-y-1 border-l-8 border-[var(--slat-color)] px-5 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline"
+                >
+                  <span className="font-heading text-3xl leading-tight">{company.name}</span>
+                  <span className="text-sm text-muted-foreground">Demo company: fictional data</span>
+                  <span className="text-sm text-muted-foreground sm:col-span-2">{new URL(company.origin).host}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </Band>
 
-      <section aria-labelledby="privacy-heading" className="rounded-xl bg-foreground px-6 py-10 text-background sm:px-10 sm:py-12">
-        <h2 id="privacy-heading" className="text-3xl sm:text-4xl">The privacy promise</h2>
-        <ul className="mt-6 grid gap-5 md:grid-cols-3">
-          {PROMISES.map((promise) => (
-            <li key={promise.never}>
-              <strong className="block text-lg">{promise.never}</strong>
-              <span className="opacity-80">{promise.detail}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-8">
-          <Link href="/how-it-works" className="font-medium underline underline-offset-4">Read how it works and what each party can see</Link>
-        </p>
-      </section>
+      <Band tone="ink">
+        <section aria-labelledby="privacy-heading" className={SPLIT}>
+          <h2 id="privacy-heading" className="text-4xl leading-none sm:text-5xl">The privacy promise</h2>
+          <div className="max-w-2xl">
+            <ul className="grid gap-7">
+              {PROMISES.map((promise) => (
+                <li key={promise.never}>
+                  <strong className="block text-xl font-semibold">{promise.never}</strong>
+                  <span className="mt-1 block text-lg text-muted-foreground">{promise.detail}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-10">
+              <Link href="/how-it-works" className="font-medium underline decoration-2 underline-offset-4">Read how it works and what each party can see</Link>
+            </p>
+          </div>
+        </section>
+      </Band>
     </>
   );
 }

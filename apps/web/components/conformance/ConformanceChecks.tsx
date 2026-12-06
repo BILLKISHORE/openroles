@@ -55,9 +55,9 @@ function StatusLabel({ state }: { state: CheckState }) {
     return <span className="text-muted-foreground">Not run yet</span>;
   }
   return state.result.pass ? (
-    <span className="rounded-md border border-foreground px-2 py-0.5 font-medium">Passed</span>
+    <span className="rounded-sm bg-foreground px-2.5 py-1 font-medium text-background">Passed</span>
   ) : (
-    <span className="rounded-md bg-destructive px-2 py-0.5 font-medium text-white">Failed</span>
+    <span className="rounded-sm bg-destructive px-2.5 py-1 font-medium text-background">Failed</span>
   );
 }
 
@@ -96,27 +96,27 @@ export function ConformanceChecks({ config }: { config: ConformanceConfig }) {
   });
 
   return (
-    <div>
-      <div className="flex flex-wrap items-center gap-4">
+    <div className="mt-8 lg:col-start-1 lg:row-start-1 lg:mt-0 lg:contents">
+      <div className="flex flex-wrap items-center gap-5 lg:col-start-1 lg:row-start-2 lg:self-start">
         <Button size="lg" onClick={() => void runAll()} disabled={isRunningAll}>Run all seven checks</Button>
-        <p role="status" data-testid="conformance-summary" className="font-medium">
+        <p role="status" data-testid="conformance-summary" className="text-lg font-medium">
           {done.length === 0 ? "No check has run yet." : `${passed.length} of ${done.length} run checks passed.`}
         </p>
       </div>
-      <ol className="mt-8 border-t border-line-strong">
+      <ol className="zebra mt-10 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
         {CHECKS.map((check, index) => {
           const state = states[check.id] ?? { status: "idle" };
           return (
-            <li key={check.id} data-testid={`check-${check.id}`} data-status={state.status === "done" ? (state.result.pass ? "passed" : "failed") : state.status} className="border-b border-border py-6">
+            <li key={check.id} data-testid={`check-${check.id}`} data-status={state.status === "done" ? (state.result.pass ? "passed" : "failed") : state.status} className="px-4 py-6 sm:px-5">
               <div className="grid gap-3 sm:grid-cols-[2.5rem_minmax(0,1fr)_auto] sm:items-start">
-                <span aria-hidden="true" className="font-heading text-3xl leading-none text-site-accent">{index + 1}</span>
+                <span aria-hidden="true" className="font-heading text-4xl leading-none text-site-accent">{index + 1}</span>
                 <div>
                   <h2 className="font-sans text-lg font-semibold tracking-normal">{check.title}</h2>
                   {check.note ? <p className="mt-1 text-sm text-muted-foreground">{check.note}</p> : null}
                 </div>
                 <div className="flex items-center gap-3 text-sm">
                   <StatusLabel state={state} />
-                  <Button variant="outline" onClick={() => void run(check.id)} disabled={state.status === "running" || isRunningAll} aria-label={`Run check ${index + 1}`}>
+                  <Button variant="link" onClick={() => void run(check.id)} disabled={state.status === "running" || isRunningAll} aria-label={`Run check ${index + 1}`}>
                     Run
                   </Button>
                 </div>
@@ -131,7 +131,7 @@ export function ConformanceChecks({ config }: { config: ConformanceConfig }) {
                   {state.result.detail ? (
                     <details className="mt-3 text-sm">
                       <summary className="cursor-pointer font-medium">Trace: what the runtime did</summary>
-                      <pre className="mt-2 max-h-80 overflow-auto rounded-md bg-muted p-3 text-xs whitespace-pre-wrap break-words">
+                      <pre className="mt-2 max-h-80 overflow-auto bg-ink p-4 text-xs whitespace-pre-wrap break-words text-paper">
                         {JSON.stringify(state.result.detail, null, 2)}
                       </pre>
                     </details>

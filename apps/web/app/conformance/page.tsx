@@ -4,6 +4,8 @@ import path from "node:path";
 import type { Metadata } from "next";
 
 import { ConformanceChecks, type ConformanceConfig } from "@/components/conformance/ConformanceChecks";
+import { Band } from "@/components/site/Band";
+import { PageHead } from "@/components/site/PageHead";
 import { PageShell } from "@/components/site/PageShell";
 import { FIXTURE_NAMES } from "@/lib/conformance-fixtures";
 import { requireSiteKind } from "@/lib/require-site";
@@ -30,15 +32,15 @@ export default async function ConformancePage() {
 
   return (
     <PageShell site={site}>
-      <section aria-labelledby="conformance-heading" className="max-w-4xl py-12 sm:py-16">
-        <h1 id="conformance-heading" className="text-5xl sm:text-6xl">Conformance</h1>
-        <p className="mt-4 text-lg text-muted-foreground">
-          Seven live checks, one for each interoperability check in section 6 of the Open Agentic Web MVP
-          profile. They run in your browser, on this page.
-        </p>
-        <div className="mt-6 rounded-lg border border-border bg-surface p-5 text-sm">
-          <p className="font-medium">What is real and what is scripted</p>
-          <p className="mt-1 text-muted-foreground">
+      <PageHead id="conformance-heading" title="Conformance">
+        Seven live checks, one for each interoperability check in section 6 of the Open Agentic Web MVP
+        profile. They run in your browser, on this page.
+      </PageHead>
+      <Band>
+      <section aria-labelledby="conformance-heading" className="grid-rows-[auto_1fr] gap-x-10 gap-y-8 lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <div className="bg-tint p-6 lg:col-start-1 lg:row-start-1">
+          <p className="text-lg font-semibold">What is real and what is scripted</p>
+          <p className="mt-2 text-muted-foreground">
             The checks use the unchanged browser runtime, the files these sites publish, and real requests
             to a second origin. Only the model is replaced: while a check runs, this page answers the model
             calls itself with fixed replies, so a check costs nothing and gives the same result every time.
@@ -55,10 +57,9 @@ export default async function ConformancePage() {
             . Three of them are broken on purpose.
           </p>
         </div>
-        <div className="mt-10">
-          <ConformanceChecks config={config} />
-        </div>
+        <ConformanceChecks config={config} />
       </section>
+      </Band>
     </PageShell>
   );
 }

@@ -67,14 +67,14 @@ export default async function RolePage({ params }: RolePageProps) {
             <FactStrip facts={facts} label="Role facts" />
           </header>
         </div>
-        <Band className="grid gap-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
+        <Band className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
           <div className="grid gap-10">
             <p className="max-w-2xl text-xl leading-relaxed">{role.description}</p>
             <SkillList title="What you need" skills={role.skills} />
             <SkillList title="Nice to have" skills={role.nice_to_have} />
           </div>
           <aside aria-label="Next step" className="self-start bg-tint p-6 lg:sticky lg:top-6">
-            <Button asChild size="lg" className="w-full">
+            <Button asChild size="lg" className="h-auto min-h-12 w-full py-2 text-center whitespace-normal">
               <Link href="/#assistant">Ask our agent about this role</Link>
             </Button>
             <p className="mt-4 text-sm text-muted-foreground">

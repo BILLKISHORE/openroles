@@ -13,9 +13,9 @@ export function FactStrip({ facts, label }: FactStripProps) {
   return (
     <dl aria-label={label} className="flex flex-wrap gap-x-16 gap-y-6 border-t border-rule pt-7">
       {facts.map((fact) => (
-        <div key={fact.label}>
+        <div key={fact.label} className="min-w-0">
           <dt className="text-sm">{fact.label}</dt>
-          <dd className="mt-1 font-heading text-4xl leading-none sm:text-5xl">{fact.value}</dd>
+          <dd className="mt-1 font-heading text-3xl leading-none break-words sm:text-5xl">{fact.value}</dd>
         </div>
       ))}
     </dl>

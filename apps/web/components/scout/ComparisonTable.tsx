@@ -60,9 +60,12 @@ export function ComparisonTable() {
                 <tr key={`${row.company}:${row.role_slug}`} className="align-top">
                   <th scope="row" className="font-heading text-2xl leading-tight font-normal">{row.company_name}</th>
                   <td data-label="Role">
-                    <span className="block font-medium">{row.role_title}</span>
-                    <span className="block text-muted-foreground">{row.location ?? ""}</span>
-                    <span className="text-xs text-muted-foreground">{row.role_slug}</span>
+                    {/* One child, so the phone layout's label and value stay in two columns. */}
+                    <span>
+                      <span className="block font-medium">{row.role_title}</span>
+                      <span className="block text-muted-foreground">{row.location ?? ""}</span>
+                      <span className="text-xs text-muted-foreground">{row.role_slug}</span>
+                    </span>
                   </td>
                   <td data-label="Salary range" className="font-semibold tabular-nums">{row.salary_range ?? "Not stated"}</td>
                   <td data-label="Remote">{yesNo(row.remote)}</td>

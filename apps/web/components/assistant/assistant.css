@@ -10,15 +10,14 @@
   --ns-fg: #16181d;
   --ns-primary: var(--site-accent-light);
   --ns-accent: var(--site-accent-light);
-  --ns-border: #d5d9e0;
+  --ns-border: #c9cdd6;
   --ns-panelbg: #ffffff;
-  --ns-msgbg: #f1f3f6;
+  --ns-msgbg: color-mix(in oklab, var(--site-accent-light) 10%, #ffffff);
   --ns-muted: #59636e;
   margin-top: 24px;
   /* The runtime's own colours assume a light surface, so it keeps one in dark mode too. */
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  padding: 20px;
+  border-radius: 10px;
   background: var(--ns-bg);
   color: var(--ns-fg);
 }
@@ -84,3 +83,30 @@ body > dialog:not(.application-dialog) button { margin-right: 8px; padding: 8px 
 #agent-app .ns-graph h3,
 #agent-app .ns-log h3,
 .ns-modal-card h5 { text-transform: none; letter-spacing: normal; font-size: 13px; font-weight: 600; }
+
+/* Re-skin of the runtime's own chrome against docs/STYLE.md: 4px controls, flat panels
+   with no outline, and a solid ink send button. Only CSS: the runtime files are untouched. */
+#agent-app button,
+#agent-app input,
+#agent-app select,
+#agent-app .ns-settings-body a,
+#agent-app .ns-msg,
+#agent-app .ns-llmbadge,
+#agent-app .ns-pill,
+#agent-app .ns-key-help,
+#agent-app .ns-anode,
+#agent-app .ns-tbox { border-radius: 4px; }
+#agent-app .ns-chat,
+#agent-app .ns-agents,
+#agent-app .ns-graph,
+#agent-app .ns-log { border-radius: 0; }
+#agent-app .ns-chat { border: 0; }
+#agent-app .ns-agents { border: 0; background: var(--ns-msgbg); }
+#agent-app .ns-anode { border: 0; }
+#agent-app .ns-input { min-height: 44px; border-color: #6b7280; }
+#agent-app .ns-send { min-height: 44px; padding-inline: 20px; background: #14171f; transition: background-color 100ms ease-out; }
+#agent-app .ns-send:hover { background: var(--ns-primary); }
+#agent-app #ns-newchat { min-height: 44px; border-color: #14171f; color: #14171f; }
+.ns-modal-card { border: 2px solid #14171f; border-radius: 10px; box-shadow: none; }
+#agent-app .ns-llmbadge.pending { border-color: #14171f; background: transparent; color: #14171f; }
+#agent-app #ns-devtoggle { border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }

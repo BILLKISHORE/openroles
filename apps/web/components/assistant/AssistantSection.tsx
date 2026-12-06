@@ -45,10 +45,10 @@ export function AssistantSection({ heading, intro }: AssistantSectionProps) {
   return (
     <section id="assistant" className="assistant" aria-labelledby="assistant-heading">
       <div className="assistant-intro">
-        <h2 id="assistant-heading" className="font-heading text-3xl sm:text-4xl">
+        <h2 id="assistant-heading" className="text-4xl leading-none sm:text-5xl">
           {heading}
         </h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">{intro}</p>
+        <p className="mt-4 max-w-2xl text-lg">{intro}</p>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
           The assistant runs in your browser. Your messages and the page data it reads go to the AI
           provider shown in the settings below. You confirm anything that cannot be undone before it

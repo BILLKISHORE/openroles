@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter } from "next/font/google";
 
-import { currentSite } from "@/lib/current-site";
+import { currentOrigin, currentSite } from "@/lib/current-site";
 
 import "./globals.css";
 
@@ -17,10 +17,20 @@ const display = Instrument_Serif({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const site = await currentSite();
+  const [site, origin] = await Promise.all([currentSite(), currentOrigin()]);
   return {
+    metadataBase: new URL(origin),
     title: { default: site.name, template: `%s | ${site.shortName}` },
     description: site.tagline,
+    alternates: { canonical: "./" },
+    openGraph: {
+      type: "website",
+      siteName: site.name,
+      title: site.name,
+      description: site.tagline,
+      url: "./",
+    },
+    twitter: { card: "summary_large_image", title: site.name, description: site.tagline },
   };
 }
 

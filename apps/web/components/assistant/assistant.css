@@ -53,8 +53,10 @@
 #agent-app .ns-devtoggle:not(.on):hover,
 #agent-app .ns-modal-close:hover { background: transparent; }
 #agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
-/* The runtime's message rule hides the partner consent card's own background. */
-#agent-app .ns-consent { background: #fffbeb; color: #16181d; }
+/* The consent card is paper on an ink line, with Decline as the underlined second action. */
+#agent-app .ns-consent { background: #ffffff; border: 2px solid #14171f; color: #16181d; }
+#agent-app .ns-consent-actions button.ghost { border: 0; padding-inline: 6px; background: transparent; color: #14171f; text-decoration: underline; text-underline-offset: 4px; }
+#agent-app .ns-consent-done { color: #14171f; }
 /* While a consent card waits, the status line says "Contacting", though nothing has been
    sent. Hide it until the visitor answers. */
 #agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
@@ -108,5 +110,15 @@ body > dialog:not(.application-dialog) button { margin-right: 8px; padding: 8px 
 #agent-app .ns-send:hover { background: var(--ns-primary); }
 #agent-app #ns-newchat { min-height: 44px; border-color: #14171f; color: #14171f; }
 .ns-modal-card { border: 2px solid #14171f; border-radius: 10px; box-shadow: none; }
-#agent-app .ns-llmbadge.pending { border-color: #14171f; background: transparent; color: #14171f; }
 #agent-app #ns-devtoggle { border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }
+
+/* The model badge is hidden when the model answered normally. A mock or failed model still shows,
+   in ink. The runtime's green and amber marks take the site colour or ink instead. */
+#agent-app .ns-llmbadge.real,
+#agent-app .ns-llmbadge.pending { display: none; }
+#agent-app .ns-llmbadge.mock,
+#agent-app .ns-llmbadge.error { border: 2px solid #14171f; background: #ffffff; color: #14171f; }
+#agent-app .ns-anode.done .ns-adot { background: var(--ns-primary); }
+#agent-app .ns-row.k-tool_call { border-left-color: var(--ns-primary); }
+#agent-app .ns-node.origin { border-color: #14171f; background: var(--ns-msgbg); }
+#agent-app .ns-hint.warn { color: #14171f; }

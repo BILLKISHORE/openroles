@@ -1,5 +1,5 @@
 // The edit decision list. Writes src/timeline.json for the composition and out/subtitles.srt + out/narration.md.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const FPS = 30;
 const SCOUT = "#4338ca", KESTREL = "#be123c";
@@ -56,6 +56,33 @@ const scenes = [
   { id: "end", kind: "end", seconds: 7, cues: [
     [0.3, 6.8, "OpenRoles. A hiring network with no job board in the middle."]] },
 ];
+
+// The ranges above were cut against the take in capture/reference-marks.json. A newer take has the same marks at
+// other times, so each range is moved between its neighbouring marks and the rate changes to keep the scene length.
+const reference = JSON.parse(readFileSync("capture/reference-marks.json", "utf8"));
+function remapper(kind) {
+  const file = `raw/${kind}/frames.json`;
+  if (!existsSync(file)) return (t) => t;
+  const marks = JSON.parse(readFileSync(file, "utf8")).marks, old = reference[kind];
+  if (marks.length !== old.length || marks.some((m, i) => m.label !== old[i].label)) throw new Error(`The ${kind} take has different marks from the reference`);
+  const now = marks.map((m) => m.t - marks[0].t);
+  return (t) => {
+    let i = old.findIndex((m) => m.t > t) - 1;
+    if (i < 0) i = old.length - 2;
+    const span = old[i + 1].t - old[i].t;
+    return span > 0 ? now[i] + ((t - old[i].t) / span) * (now[i + 1] - now[i]) : now[i];
+  };
+}
+const moveMain = remapper("main"), movePopup = remapper("popup");
+for (const scene of scenes) {
+  if (scene.kind !== "clip" && scene.kind !== "popup") continue;
+  const seconds = scene.seconds ?? (scene.b - scene.a) / scene.rate;
+  const move = scene.kind === "clip" ? moveMain : movePopup;
+  scene.a = Number(move(scene.a).toFixed(2));
+  scene.b = Number(move(scene.b).toFixed(2));
+  scene.seconds = seconds;
+  if (scene.kind === "clip") scene.rate = Number(((scene.b - scene.a) / seconds).toFixed(3));
+}
 
 let frame = 0;
 const timeline = scenes.map((scene) => {

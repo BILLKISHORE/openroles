@@ -1,0 +1,150 @@
+{
+ "main": [
+  {
+   "label": "home",
+   "t": 0.0
+  },
+  {
+   "label": "home-end",
+   "t": 10.515
+  },
+  {
+   "label": "profile",
+   "t": 14.875
+  },
+  {
+   "label": "profile-private",
+   "t": 23.826
+  },
+  {
+   "label": "profile-saved",
+   "t": 33.082
+  },
+  {
+   "label": "ask",
+   "t": 39.458
+  },
+  {
+   "label": "question-typed",
+   "t": 45.992
+  },
+  {
+   "label": "question-sent",
+   "t": 46.632
+  },
+  {
+   "label": "consent-Northwind Labs",
+   "t": 53.002
+  },
+  {
+   "label": "allowed-Northwind Labs",
+   "t": 56.18
+  },
+  {
+   "label": "consent-Kestrel Health",
+   "t": 56.208
+  },
+  {
+   "label": "allowed-Kestrel Health",
+   "t": 59.368
+  },
+  {
+   "label": "consent-Brightline Fintech",
+   "t": 59.372
+  },
+  {
+   "label": "allowed-Brightline Fintech",
+   "t": 62.191
+  },
+  {
+   "label": "table-visible",
+   "t": 75.801
+  },
+  {
+   "label": "answer-done",
+   "t": 79.987
+  },
+  {
+   "label": "table-shown",
+   "t": 84.959
+  },
+  {
+   "label": "apply-typed",
+   "t": 95.097
+  },
+  {
+   "label": "consent-Kestrel Health",
+   "t": 95.535
+  },
+  {
+   "label": "allowed-Kestrel Health",
+   "t": 101.61
+  },
+  {
+   "label": "open-visible",
+   "t": 107.728
+  },
+  {
+   "label": "popup-opened",
+   "t": 110.864
+  },
+  {
+   "label": "back-in-chat",
+   "t": 128.398
+  },
+  {
+   "label": "receipt-shown",
+   "t": 133.22
+  },
+  {
+   "label": "conformance",
+   "t": 140.222
+  },
+  {
+   "label": "conformance-run",
+   "t": 144.431
+  },
+  {
+   "label": "conformance-done",
+   "t": 154.201
+  },
+  {
+   "label": "conformance-end",
+   "t": 163.846
+  },
+  {
+   "label": "kestrel-home",
+   "t": 166.514
+  },
+  {
+   "label": "kestrel-end",
+   "t": 175.208
+  },
+  {
+   "label": "end",
+   "t": 175.208
+  }
+ ],
+ "popup": [
+  {
+   "label": "popup-opened",
+   "t": 0.0
+  },
+  {
+   "label": "popup-form",
+   "t": 0.945
+  },
+  {
+   "label": "popup-filled",
+   "t": 8.828
+  },
+  {
+   "label": "popup-sent",
+   "t": 12.356
+  },
+  {
+   "label": "end",
+   "t": 17.523
+  }
+ ]
+}

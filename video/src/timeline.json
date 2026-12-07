@@ -28,8 +28,8 @@
    "label": "Scout",
    "color": "#4338ca",
    "a": 0.2,
-   "b": 9.2,
-   "rate": 1.8,
+   "b": 9.11,
+   "rate": 1.782,
    "cues": [
     [
      0.1,
@@ -52,9 +52,9 @@
    "kind": "clip",
    "label": "A company site",
    "color": "#be123c",
-   "a": 166.6,
-   "b": 172.6,
-   "rate": 1.2,
+   "a": 178.61,
+   "b": 185.03,
+   "rate": 1.284,
    "cues": [
     [
      0.1,
@@ -68,7 +68,7 @@
      "Kestrel Health, a fictional demo company"
     ]
    ],
-   "seconds": 5,
+   "seconds": 4.99999999999999,
    "from": 420,
    "frames": 150
   },
@@ -77,9 +77,9 @@
    "kind": "clip",
    "label": "Profile",
    "color": "#4338ca",
-   "a": 14.9,
-   "b": 34.5,
-   "rate": 1.8,
+   "a": 14.18,
+   "b": 35.46,
+   "rate": 1.952,
    "cues": [
     [
      0.1,
@@ -102,7 +102,7 @@
      "Private: stays in this browser"
     ]
    ],
-   "seconds": 10.88888888888889,
+   "seconds": 10.899964144854788,
    "from": 570,
    "frames": 327
   },
@@ -111,9 +111,9 @@
    "kind": "clip",
    "label": "Ask",
    "color": "#4338ca",
-   "a": 41,
-   "b": 47,
-   "rate": 1,
+   "a": 42.91,
+   "b": 48.8,
+   "rate": 0.982,
    "cues": [
     [
      0.1,
@@ -121,7 +121,7 @@
      "I ask once: remote React roles that sponsor visas, above eighty thousand dollars."
     ]
    ],
-   "seconds": 6,
+   "seconds": 5.999796271773454,
    "from": 897,
    "frames": 180
   },
@@ -130,9 +130,9 @@
    "kind": "clip",
    "label": "Ask",
    "color": "#4338ca",
-   "a": 47,
-   "b": 52.6,
-   "rate": 2.8,
+   "a": 48.8,
+   "b": 53.47,
+   "rate": 2.335,
    "speedNote": true,
    "cues": [],
    "tags": [
@@ -141,7 +141,7 @@
      "Scout reads its list of companies"
     ]
    ],
-   "seconds": 2.0000000000000004,
+   "seconds": 2.000000000000001,
    "from": 1077,
    "frames": 60
   },
@@ -150,9 +150,9 @@
    "kind": "clip",
    "label": "Consent",
    "color": "#4338ca",
-   "a": 52.6,
-   "b": 63,
-   "rate": 1,
+   "a": 53.47,
+   "b": 64.38,
+   "rate": 1.049,
    "cues": [
     [
      0,
@@ -175,7 +175,7 @@
      "One card for each company"
     ]
    ],
-   "seconds": 10.399999999999999,
+   "seconds": 10.400381315538606,
    "from": 1137,
    "frames": 312
   },
@@ -184,9 +184,9 @@
    "kind": "clip",
    "label": "Search",
    "color": "#4338ca",
-   "a": 63,
-   "b": 82,
-   "rate": 3.8,
+   "a": 64.38,
+   "b": 82.24,
+   "rate": 3.572,
    "speedNote": true,
    "cues": [
     [
@@ -210,9 +210,9 @@
    "kind": "clip",
    "label": "Answer",
    "color": "#4338ca",
-   "a": 82,
-   "b": 83.6,
-   "rate": 0.27,
+   "a": 91.7,
+   "b": 92.7,
+   "rate": 0.169,
    "cues": [
     [
      1.6,
@@ -226,7 +226,7 @@
      "Brightline: none of its roles sponsor visas, so no match"
     ]
    ],
-   "seconds": 5.925925925925904,
+   "seconds": 5.9347181008902075,
    "from": 1599,
    "frames": 178
   },
@@ -235,9 +235,9 @@
    "kind": "clip",
    "label": "Comparison",
    "color": "#4338ca",
-   "a": 84.8,
-   "b": 90.4,
-   "rate": 0.8,
+   "a": 85.11,
+   "b": 90.66,
+   "rate": 0.793,
    "cues": [
     [
      0.1,
@@ -255,7 +255,7 @@
      "Fit scores are calculated, the same every time"
     ]
    ],
-   "seconds": 7.000000000000011,
+   "seconds": 6.999621642073397,
    "from": 1777,
    "frames": 210
   },
@@ -264,9 +264,9 @@
    "kind": "clip",
    "label": "Apply",
    "color": "#4338ca",
-   "a": 91.2,
-   "b": 110.7,
-   "rate": 2.6,
+   "a": 91.45,
+   "b": 112.15,
+   "rate": 2.76,
    "speedNote": true,
    "cues": [
     [
@@ -281,7 +281,7 @@
      "A new consent card for the application"
     ]
    ],
-   "seconds": 7.5,
+   "seconds": 7.500000000000002,
    "from": 1987,
    "frames": 225
   },
@@ -292,7 +292,7 @@
    "color": "#be123c",
    "seconds": 13,
    "a": 0,
-   "b": 16,
+   "b": 16.52,
    "cues": [
     [
      0.3,
@@ -312,16 +312,16 @@
    ],
    "from": 2212,
    "frames": 390,
-   "rate": 1.2307692307692308
+   "rate": 1.2707692307692307
   },
   {
    "id": "receipt",
    "kind": "clip",
    "label": "Receipt",
    "color": "#4338ca",
-   "a": 137.6,
-   "b": 139.8,
-   "rate": 0.31,
+   "a": 143.4,
+   "b": 146.4,
+   "rate": 0.422,
    "cues": [
     [
      0.1,
@@ -332,10 +332,10 @@
    "tags": [
     [
      0.8,
-     "Scout received: reference KH-000001 and the role"
+     "Scout received: reference KH-000003 and the role"
     ]
    ],
-   "seconds": 7.096774193548442,
+   "seconds": 7.100591715976331,
    "from": 2602,
    "frames": 213
   },
@@ -359,9 +359,9 @@
    "kind": "clip",
    "label": "Conformance",
    "color": "#4338ca",
-   "a": 141.5,
-   "b": 164,
-   "rate": 2.1,
+   "a": 152.25,
+   "b": 175.94,
+   "rate": 2.214,
    "speedNote": true,
    "cues": [
     [
@@ -385,7 +385,7 @@
      "7 of 7 passed"
     ]
    ],
-   "seconds": 10.714285714285714,
+   "seconds": 10.700090334236675,
    "from": 3055,
    "frames": 321
   },

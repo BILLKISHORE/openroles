@@ -10,46 +10,46 @@ const scenes = [
   { id: "intro", kind: "intro", seconds: 9, cues: [
     [0.2, 3.6, "Job boards sit between you and the company."],
     [3.8, 8.9, "OpenRoles removes the middle. Every company publishes its own careers agents."]] },
-  { id: "home", kind: "clip", label: "Scout", color: SCOUT, a: 0.2, b: 9.2, rate: 1.8, cues: [
+  { id: "home", kind: "clip", label: "Scout", color: SCOUT, a: 0.2, b: 9.11, rate: 1.782, cues: [
     [0.1, 4.9, "Scout is the candidate's side. It asks each company's agents for you."]],
     tags: [[0.6, "Four live sites, four origins"]] },
-  { id: "company", kind: "clip", label: "A company site", color: KESTREL, a: 166.6, b: 172.6, rate: 1.2, cues: [
+  { id: "company", kind: "clip", label: "A company site", color: KESTREL, a: 178.61, b: 185.03, rate: 1.284, cues: [
     [0.1, 4.9, "Each company keeps its own site, its own data and its own agent."]],
     tags: [[0.5, "Kestrel Health, a fictional demo company"]] },
-  { id: "profile", kind: "clip", label: "Profile", color: SCOUT, a: 14.9, b: 34.5, rate: 1.8, cues: [
+  { id: "profile", kind: "clip", label: "Profile", color: SCOUT, a: 14.18, b: 35.46, rate: 1.9523, cues: [
     [0.1, 4.8, "My profile lives in this browser. These fields go only to companies I allow."],
     [5.0, 10.7, "My name, email and phone are private. No agent can read them."]],
     tags: [[0.6, "Shared only after I allow a company"], [5.2, "Private: stays in this browser"]] },
-  { id: "ask", kind: "clip", label: "Ask", color: SCOUT, a: 41.0, b: 47.0, rate: 1, cues: [
+  { id: "ask", kind: "clip", label: "Ask", color: SCOUT, a: 42.91, b: 48.8, rate: 0.9817, cues: [
     [0.1, 5.9, "I ask once: remote React roles that sponsor visas, above eighty thousand dollars."]] },
-  { id: "plan", kind: "clip", label: "Ask", color: SCOUT, a: 47.0, b: 52.6, rate: 2.8, speedNote: true, cues: [],
+  { id: "plan", kind: "clip", label: "Ask", color: SCOUT, a: 48.8, b: 53.47, rate: 2.335, speedNote: true, cues: [],
     tags: [[0.1, "Scout reads its list of companies"]] },
-  { id: "consent", kind: "clip", label: "Consent", color: SCOUT, a: 52.6, b: 63.0, rate: 1, cues: [
+  { id: "consent", kind: "clip", label: "Consent", color: SCOUT, a: 53.47, b: 64.38, rate: 1.049, cues: [
     [0.0, 5.4, "Before Scout contacts a company, a card names it and shows the exact request."],
     [5.6, 10.3, "Skills, years, location, visa need. Nothing else. I allow all three."]],
     tags: [[0.6, "Nothing is sent to a company before I answer"], [5.8, "One card for each company"]] },
-  { id: "wait", kind: "clip", label: "Search", color: SCOUT, a: 63.0, b: 82.0, rate: 3.8, speedNote: true, cues: [
+  { id: "wait", kind: "clip", label: "Search", color: SCOUT, a: 64.38, b: 82.24, rate: 3.572, speedNote: true, cues: [
     [0.1, 6.2, "Their agents now run here, in my browser, and read live data from their own sites."]],
     tags: [[0.3, "Three company agent networks, running in this page"]] },
-  { id: "answer", kind: "clip", label: "Answer", color: SCOUT, a: 82.0, b: 83.6, rate: 0.27, cues: [
+  { id: "answer", kind: "clip", label: "Answer", color: SCOUT, a: 91.7, b: 92.7, rate: 0.1685, cues: [
     [1.6, 5.8, "Scout compares the answers and names a best match."]],
     tags: [[1.0, "Brightline: none of its roles sponsor visas, so no match"]] },
-  { id: "table", kind: "clip", label: "Comparison", color: SCOUT, a: 84.8, b: 90.4, rate: 0.8, cues: [
+  { id: "table", kind: "clip", label: "Comparison", color: SCOUT, a: 85.11, b: 90.66, rate: 0.7929, cues: [
     [0.1, 6.8, "One table: pay, remote, visa sponsorship, a fit score and the skills I am missing."]],
     tags: [[0.6, "Every value came from the company's own agent"], [3.4, "Fit scores are calculated, the same every time"]] },
-  { id: "apply", kind: "clip", label: "Apply", color: SCOUT, a: 91.2, b: 110.7, rate: 2.6, speedNote: true, cues: [
+  { id: "apply", kind: "clip", label: "Apply", color: SCOUT, a: 91.45, b: 112.15, rate: 2.76, speedNote: true, cues: [
     [0.1, 7.3, "To apply, I ask Scout. It asks Kestrel, and Kestrel opens its own window."]],
     tags: [[2.4, "A new consent card for the application"]] },
-  { id: "popup", kind: "popup", label: "Kestrel's window", color: KESTREL, seconds: 13, a: 0, b: 16, cues: [
+  { id: "popup", kind: "popup", label: "Kestrel's window", color: KESTREL, seconds: 13, a: 0, b: 16.52, cues: [
     [0.3, 4.8, "This window is Kestrel's website. It shows exactly what Kestrel will receive."],
     [5.0, 9.4, "I type my name and email here, on their site, and confirm."],
     [9.8, 12.9, "Kestrel gives me a reference number."]] },
-  { id: "receipt", kind: "clip", label: "Receipt", color: SCOUT, a: 137.6, b: 139.8, rate: 0.31, cues: [
+  { id: "receipt", kind: "clip", label: "Receipt", color: SCOUT, a: 143.4, b: 146.4, rate: 0.4225, cues: [
     [0.1, 6.8, "Scout gets the reference and the role. It never saw my name or email."]],
-    tags: [[0.8, "Scout received: reference KH-000001 and the role"]] },
+    tags: [[0.8, "Scout received: reference KH-000003 and the role"]] },
   { id: "privacy", kind: "privacy", seconds: 8, cues: [
     [0.2, 7.8, "That is the promise. Personal details are typed only on the company's own site."]] },
-  { id: "conformance", kind: "clip", label: "Conformance", color: SCOUT, a: 141.5, b: 164.0, rate: 2.1, speedNote: true, cues: [
+  { id: "conformance", kind: "clip", label: "Conformance", color: SCOUT, a: 152.25, b: 175.94, rate: 2.214, speedNote: true, cues: [
     [0.1, 5.0, "This page runs the challenge's seven interoperability checks, live."],
     [5.2, 10.6, "Consent before contact, keys that stay with my router, and private data that stays private."]],
     tags: [[0.6, "The unchanged browser runtime, on the live sites"], [6.2, "7 of 7 passed"]] },

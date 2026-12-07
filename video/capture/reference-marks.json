@@ -6,123 +6,123 @@
   },
   {
    "label": "home-end",
-   "t": 10.515
+   "t": 10.407
   },
   {
    "label": "profile",
-   "t": 14.875
+   "t": 14.152
   },
   {
    "label": "profile-private",
-   "t": 23.826
+   "t": 23.85
   },
   {
    "label": "profile-saved",
-   "t": 33.082
+   "t": 33.761
   },
   {
    "label": "ask",
-   "t": 39.458
+   "t": 41.381
   },
   {
    "label": "question-typed",
-   "t": 45.992
+   "t": 47.864
   },
   {
    "label": "question-sent",
-   "t": 46.632
+   "t": 48.491
   },
   {
    "label": "consent-Northwind Labs",
-   "t": 53.002
+   "t": 53.803
   },
   {
    "label": "allowed-Northwind Labs",
-   "t": 56.18
+   "t": 56.783
   },
   {
    "label": "consent-Kestrel Health",
-   "t": 56.208
+   "t": 56.831
   },
   {
    "label": "allowed-Kestrel Health",
-   "t": 59.368
+   "t": 60.469
   },
   {
    "label": "consent-Brightline Fintech",
-   "t": 59.372
+   "t": 60.474
   },
   {
    "label": "allowed-Brightline Fintech",
-   "t": 62.191
+   "t": 63.636
   },
   {
    "label": "table-visible",
-   "t": 75.801
+   "t": 76.084
   },
   {
    "label": "answer-done",
-   "t": 79.987
+   "t": 80.177
   },
   {
    "label": "table-shown",
-   "t": 84.959
+   "t": 85.272
   },
   {
    "label": "apply-typed",
-   "t": 95.097
+   "t": 95.306
   },
   {
    "label": "consent-Kestrel Health",
-   "t": 95.535
+   "t": 95.746
   },
   {
    "label": "allowed-Kestrel Health",
-   "t": 101.61
+   "t": 104.127
   },
   {
    "label": "open-visible",
-   "t": 107.728
+   "t": 109.301
   },
   {
    "label": "popup-opened",
-   "t": 110.864
+   "t": 112.308
   },
   {
    "label": "back-in-chat",
-   "t": 128.398
+   "t": 130.36
   },
   {
    "label": "receipt-shown",
-   "t": 133.22
+   "t": 143.083
   },
   {
    "label": "conformance",
-   "t": 140.222
+   "t": 150.933
   },
   {
    "label": "conformance-run",
-   "t": 144.431
+   "t": 155.285
   },
   {
    "label": "conformance-done",
-   "t": 154.201
+   "t": 165.961
   },
   {
    "label": "conformance-end",
-   "t": 163.846
+   "t": 175.781
   },
   {
    "label": "kestrel-home",
-   "t": 166.514
+   "t": 178.52
   },
   {
    "label": "kestrel-end",
-   "t": 175.208
+   "t": 187.814
   },
   {
    "label": "end",
-   "t": 175.208
+   "t": 187.815
   }
  ],
  "popup": [
@@ -132,19 +132,19 @@
   },
   {
    "label": "popup-form",
-   "t": 0.945
+   "t": 0.837
   },
   {
    "label": "popup-filled",
-   "t": 8.828
+   "t": 9.321
   },
   {
    "label": "popup-sent",
-   "t": 12.356
+   "t": 12.85
   },
   {
    "label": "end",
-   "t": 17.523
+   "t": 18.047
   }
  ]
 }

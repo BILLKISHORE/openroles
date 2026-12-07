@@ -10,7 +10,7 @@ const BAR = 54;
 const NOTES: [number, string, string][] = [
   [20, "Kestrel's own window", "It opens on Kestrel's origin. Scout cannot read what is typed in it."],
   [150, "Typed here only", "Name and email go from this form straight to Kestrel."],
-  [295, "What Scout gets back", "The reference KH-000001 and the role. Nothing else."],
+  [295, "What Scout gets back", "The reference KH-000003 and the role. Nothing else."],
 ];
 
 /** The company's window over the dimmed Scout page, with its address shown above it. */

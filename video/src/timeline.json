@@ -1,0 +1,503 @@
+{
+ "fps": 30,
+ "totalFrames": 3586,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "intro",
+   "seconds": 9,
+   "cues": [
+    [
+     0.2,
+     3.6,
+     "Job boards sit between you and the company."
+    ],
+    [
+     3.8,
+     8.9,
+     "OpenRoles removes the middle. Every company publishes its own careers agents."
+    ]
+   ],
+   "from": 0,
+   "frames": 270,
+   "rate": 1
+  },
+  {
+   "id": "home",
+   "kind": "clip",
+   "label": "Scout",
+   "color": "#4338ca",
+   "a": 0.2,
+   "b": 9.2,
+   "rate": 1.8,
+   "cues": [
+    [
+     0.1,
+     4.9,
+     "Scout is the candidate's side. It asks each company's agents for you."
+    ]
+   ],
+   "tags": [
+    [
+     0.6,
+     "Four live sites, four origins"
+    ]
+   ],
+   "from": 270,
+   "frames": 150
+  },
+  {
+   "id": "company",
+   "kind": "clip",
+   "label": "A company site",
+   "color": "#be123c",
+   "a": 166.6,
+   "b": 172.6,
+   "rate": 1.2,
+   "cues": [
+    [
+     0.1,
+     4.9,
+     "Each company keeps its own site, its own data and its own agent."
+    ]
+   ],
+   "tags": [
+    [
+     0.5,
+     "Kestrel Health, a fictional demo company"
+    ]
+   ],
+   "from": 420,
+   "frames": 150
+  },
+  {
+   "id": "profile",
+   "kind": "clip",
+   "label": "Profile",
+   "color": "#4338ca",
+   "a": 14.9,
+   "b": 34.5,
+   "rate": 1.8,
+   "cues": [
+    [
+     0.1,
+     4.8,
+     "My profile lives in this browser. These fields go only to companies I allow."
+    ],
+    [
+     5,
+     10.7,
+     "My name, email and phone are private. No agent can read them."
+    ]
+   ],
+   "tags": [
+    [
+     0.6,
+     "Shared only after I allow a company"
+    ],
+    [
+     5.2,
+     "Private: stays in this browser"
+    ]
+   ],
+   "from": 570,
+   "frames": 327
+  },
+  {
+   "id": "ask",
+   "kind": "clip",
+   "label": "Ask",
+   "color": "#4338ca",
+   "a": 41,
+   "b": 47,
+   "rate": 1,
+   "cues": [
+    [
+     0.1,
+     5.9,
+     "I ask once: remote React roles that sponsor visas, above eighty thousand dollars."
+    ]
+   ],
+   "from": 897,
+   "frames": 180
+  },
+  {
+   "id": "plan",
+   "kind": "clip",
+   "label": "Ask",
+   "color": "#4338ca",
+   "a": 47,
+   "b": 52.6,
+   "rate": 2.8,
+   "speedNote": true,
+   "cues": [],
+   "tags": [
+    [
+     0.1,
+     "Scout reads its list of companies"
+    ]
+   ],
+   "from": 1077,
+   "frames": 60
+  },
+  {
+   "id": "consent",
+   "kind": "clip",
+   "label": "Consent",
+   "color": "#4338ca",
+   "a": 52.6,
+   "b": 63,
+   "rate": 1,
+   "cues": [
+    [
+     0,
+     5.4,
+     "Before Scout contacts a company, a card names it and shows the exact request."
+    ],
+    [
+     5.6,
+     10.3,
+     "Skills, years, location, visa need. Nothing else. I allow all three."
+    ]
+   ],
+   "tags": [
+    [
+     0.6,
+     "Nothing is sent to a company before I answer"
+    ],
+    [
+     5.8,
+     "One card for each company"
+    ]
+   ],
+   "from": 1137,
+   "frames": 312
+  },
+  {
+   "id": "wait",
+   "kind": "clip",
+   "label": "Search",
+   "color": "#4338ca",
+   "a": 63,
+   "b": 82,
+   "rate": 3.8,
+   "speedNote": true,
+   "cues": [
+    [
+     0.1,
+     6.2,
+     "Their agents now run here, in my browser, and read live data from their own sites."
+    ]
+   ],
+   "tags": [
+    [
+     0.3,
+     "Three company agent networks, running in this page"
+    ]
+   ],
+   "from": 1449,
+   "frames": 150
+  },
+  {
+   "id": "answer",
+   "kind": "clip",
+   "label": "Answer",
+   "color": "#4338ca",
+   "a": 82,
+   "b": 83.6,
+   "rate": 0.27,
+   "cues": [
+    [
+     1.6,
+     5.8,
+     "Scout compares the answers and names a best match."
+    ]
+   ],
+   "tags": [
+    [
+     1,
+     "Brightline: none of its roles sponsor visas, so no match"
+    ]
+   ],
+   "from": 1599,
+   "frames": 178
+  },
+  {
+   "id": "table",
+   "kind": "clip",
+   "label": "Comparison",
+   "color": "#4338ca",
+   "a": 84.8,
+   "b": 90.4,
+   "rate": 0.8,
+   "cues": [
+    [
+     0.1,
+     6.8,
+     "One table: pay, remote, visa sponsorship, a fit score and the skills I am missing."
+    ]
+   ],
+   "tags": [
+    [
+     0.6,
+     "Every value came from the company's own agent"
+    ],
+    [
+     3.4,
+     "Fit scores are calculated, the same every time"
+    ]
+   ],
+   "from": 1777,
+   "frames": 210
+  },
+  {
+   "id": "apply",
+   "kind": "clip",
+   "label": "Apply",
+   "color": "#4338ca",
+   "a": 91.2,
+   "b": 110.7,
+   "rate": 2.6,
+   "speedNote": true,
+   "cues": [
+    [
+     0.1,
+     7.3,
+     "To apply, I ask Scout. It asks Kestrel, and Kestrel opens its own window."
+    ]
+   ],
+   "tags": [
+    [
+     2.4,
+     "A new consent card for the application"
+    ]
+   ],
+   "from": 1987,
+   "frames": 225
+  },
+  {
+   "id": "popup",
+   "kind": "popup",
+   "label": "Kestrel's window",
+   "color": "#be123c",
+   "seconds": 13,
+   "a": 0,
+   "b": 16,
+   "cues": [
+    [
+     0.3,
+     4.8,
+     "This window is Kestrel's website. It shows exactly what Kestrel will receive."
+    ],
+    [
+     5,
+     9.4,
+     "I type my name and email here, on their site, and confirm."
+    ],
+    [
+     9.8,
+     12.9,
+     "Kestrel gives me a reference number."
+    ]
+   ],
+   "from": 2212,
+   "frames": 390,
+   "rate": 1.2307692307692308
+  },
+  {
+   "id": "receipt",
+   "kind": "clip",
+   "label": "Receipt",
+   "color": "#4338ca",
+   "a": 137.6,
+   "b": 139.8,
+   "rate": 0.31,
+   "cues": [
+    [
+     0.1,
+     6.8,
+     "Scout gets the reference and the role. It never saw my name or email."
+    ]
+   ],
+   "tags": [
+    [
+     0.8,
+     "Scout received: reference KH-000001 and the role"
+    ]
+   ],
+   "from": 2602,
+   "frames": 213
+  },
+  {
+   "id": "privacy",
+   "kind": "privacy",
+   "seconds": 8,
+   "cues": [
+    [
+     0.2,
+     7.8,
+     "That is the promise. Personal details are typed only on the company's own site."
+    ]
+   ],
+   "from": 2815,
+   "frames": 240,
+   "rate": 1
+  },
+  {
+   "id": "conformance",
+   "kind": "clip",
+   "label": "Conformance",
+   "color": "#4338ca",
+   "a": 141.5,
+   "b": 164,
+   "rate": 2.1,
+   "speedNote": true,
+   "cues": [
+    [
+     0.1,
+     5,
+     "This page runs the challenge's seven interoperability checks, live."
+    ],
+    [
+     5.2,
+     10.6,
+     "Consent before contact, keys that stay with my router, and private data that stays private."
+    ]
+   ],
+   "tags": [
+    [
+     0.6,
+     "The unchanged browser runtime, on the live sites"
+    ],
+    [
+     6.2,
+     "7 of 7 passed"
+    ]
+   ],
+   "from": 3055,
+   "frames": 321
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "seconds": 7,
+   "cues": [
+    [
+     0.3,
+     6.8,
+     "OpenRoles. A hiring network with no job board in the middle."
+    ]
+   ],
+   "from": 3376,
+   "frames": 210,
+   "rate": 1
+  }
+ ],
+ "cues": [
+  {
+   "from": 6,
+   "to": 108,
+   "text": "Job boards sit between you and the company."
+  },
+  {
+   "from": 114,
+   "to": 267,
+   "text": "OpenRoles removes the middle. Every company publishes its own careers agents."
+  },
+  {
+   "from": 273,
+   "to": 417,
+   "text": "Scout is the candidate's side. It asks each company's agents for you."
+  },
+  {
+   "from": 423,
+   "to": 567,
+   "text": "Each company keeps its own site, its own data and its own agent."
+  },
+  {
+   "from": 573,
+   "to": 714,
+   "text": "My profile lives in this browser. These fields go only to companies I allow."
+  },
+  {
+   "from": 720,
+   "to": 891,
+   "text": "My name, email and phone are private. No agent can read them."
+  },
+  {
+   "from": 900,
+   "to": 1074,
+   "text": "I ask once: remote React roles that sponsor visas, above eighty thousand dollars."
+  },
+  {
+   "from": 1137,
+   "to": 1299,
+   "text": "Before Scout contacts a company, a card names it and shows the exact request."
+  },
+  {
+   "from": 1305,
+   "to": 1446,
+   "text": "Skills, years, location, visa need. Nothing else. I allow all three."
+  },
+  {
+   "from": 1452,
+   "to": 1635,
+   "text": "Their agents now run here, in my browser, and read live data from their own sites."
+  },
+  {
+   "from": 1647,
+   "to": 1773,
+   "text": "Scout compares the answers and names a best match."
+  },
+  {
+   "from": 1780,
+   "to": 1981,
+   "text": "One table: pay, remote, visa sponsorship, a fit score and the skills I am missing."
+  },
+  {
+   "from": 1990,
+   "to": 2206,
+   "text": "To apply, I ask Scout. It asks Kestrel, and Kestrel opens its own window."
+  },
+  {
+   "from": 2221,
+   "to": 2356,
+   "text": "This window is Kestrel's website. It shows exactly what Kestrel will receive."
+  },
+  {
+   "from": 2362,
+   "to": 2494,
+   "text": "I type my name and email here, on their site, and confirm."
+  },
+  {
+   "from": 2506,
+   "to": 2599,
+   "text": "Kestrel gives me a reference number."
+  },
+  {
+   "from": 2605,
+   "to": 2806,
+   "text": "Scout gets the reference and the role. It never saw my name or email."
+  },
+  {
+   "from": 2821,
+   "to": 3049,
+   "text": "That is the promise. Personal details are typed only on the company's own site."
+  },
+  {
+   "from": 3058,
+   "to": 3205,
+   "text": "This page runs the challenge's seven interoperability checks, live."
+  },
+  {
+   "from": 3211,
+   "to": 3373,
+   "text": "Consent before contact, keys that stay with my router, and private data that stays private."
+  },
+  {
+   "from": 3385,
+   "to": 3580,
+   "text": "OpenRoles. A hiring network with no job board in the middle."
+  }
+ ]
+}

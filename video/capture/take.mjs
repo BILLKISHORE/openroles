@@ -120,10 +120,10 @@ try {
   const table = page.getByTestId("comparison-table");
   await table.waitFor({ state: "visible", timeout: 120000 });
   rec.mark("table-visible");
-  result.answer = await stableText(page, page.locator("#ns-msgs .ns-msg.bot").last());
+  result.answer = await stableText(page, page.locator("#ns-msgs .ns-msg.bot:not(.ns-consent)").last());
   await assertNotOverBudget(page);
   rec.mark("answer-done");
-  await smoothTo(page, page.locator("#ns-msgs .ns-msg.bot").last(), "end");
+  await smoothTo(page, page.locator("#ns-msgs .ns-msg.bot:not(.ns-consent)").last(), "end");
   await wait(page, 2500);
   await smoothTo(page, table, "center");
   rec.mark("table-shown");
@@ -174,8 +174,10 @@ try {
   await popRec.stop().catch(() => {});
   popRec = null;
   rec.mark("back-in-chat");
-  result.afterApply = await stableText(page, page.locator("#ns-msgs .ns-msg.bot").last(), 3500, 60000);
-  await smoothTo(page, page.locator("#ns-msgs .ns-msg.bot").last(), "center");
+  const receipt = page.locator("#ns-msgs .ns-msg.bot:not(.ns-consent)").filter({ hasText: /KH-\d+/ }).last();
+  await receipt.waitFor({ state: "visible", timeout: 90000 }).catch(() => console.error("No reply naming the reference"));
+  result.afterApply = await stableText(page, receipt, 3500, 60000);
+  await smoothTo(page, receipt, "start");
   rec.mark("receipt-shown");
   result.chatHasEmail = ((await page.locator("#ns-msgs").textContent()) ?? "").includes(PERSONA.email);
   await wait(page, 3500);

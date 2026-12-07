@@ -1,0 +1,18 @@
+import { createRequire } from "node:module";
+import { addCursor, startRecording, clickLikeAPerson } from "./recorder.mjs";
+const require = createRequire(new URL("../../package.json", import.meta.url));
+const { chromium } = require("@playwright/test");
+const out = process.argv[2];
+const browser = await chromium.launch({ channel: "chrome", headless: true });
+const context = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+await addCursor(context);
+const page = await context.newPage();
+await page.goto("https://openroles-scout.51-79-254-198.sslip.io/", { waitUntil: "networkidle" });
+const rec = await startRecording(page, out);
+await page.mouse.move(200, 200, { steps: 20 });
+await page.mouse.wheel(0, 500); await page.waitForTimeout(800);
+await page.mouse.wheel(0, -500); await page.waitForTimeout(600);
+await clickLikeAPerson(page, page.getByRole("link", { name: "How it works" }).first());
+await page.waitForTimeout(1500);
+console.log(await rec.stop());
+await browser.close();

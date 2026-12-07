@@ -30,3 +30,7 @@ playwright-report/
 test-results/
 .DS_Store
 .playwright-mcp/
+
+# demo video: recordings and renders
+video/raw/
+video/public/

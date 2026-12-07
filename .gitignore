@@ -34,3 +34,4 @@ test-results/
 # demo video: recordings and renders
 video/raw/
 video/public/
+video/.tts/
